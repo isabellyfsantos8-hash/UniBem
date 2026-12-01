@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniBem | Juntos, o bem se multiplica.</title>
+    <link rel="stylesheet" href="home.css?v=4">
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="menu.css?v=8">
+</head>
+<body class="home-page">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html">
+                <div class="brand-icon">♡</div>
+                <div>
+                    <strong>Uni<span>Bem</span></strong>
+                    <small>Juntos, o bem se multiplica.</small>
+                </div>
+            </a>
+
+            <nav class="app-nav">
+                <a href="index.html" class="ativo">Início</a>
+                <a href="doacoes.php">Doações</a>
+                <a href="pix.html">Doar via PIX</a>
+                <a href="acompanhar_entrega.html">Acompanhar Entrega</a>
+                <a href="fale_conosco.html">Fale Conosco</a>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="seja_unibem.html">Seja Unibem</a>
+            </nav>
+
+            <!-- Área dinâmica controlada por sessao.php -->
+            <div class="auth-buttons" id="auth-area">
+                <button><a href="login.html">Entrar</a></button>
+                <button class="auth-acento"><a href="cadastro.html">Cadastrar</a></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="home-aviso">
+        <span aria-hidden="true">♡</span>
+        <span>Cada doação faz a diferença. Agradecemos a quem compartilha cuidado e empatia.</span>
+    </div>
+
+    <main>
+        <!-- HERO HOME -->
+        <section id="home" class="sec-space">
+            <div class="hero-card">
+                <div class="hero-content">
+                    <span class="hero-tag">Faça Parte da Mudança</span>
+                    <h1>Juntos levamos cuidado e dignidade <span>para mais longe.</span></h1>
+                    <p>
+                        Doe ou receba roupas, produtos de higiene e outros itens que podem fazer a diferença.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="doacoes.php" class="btn-glass">Preciso de ajuda</a>
+                        <a href="novo_produto.php" class="btn-laranja">Quero doar item</a>
+                    </div>
+                    <div class="hero-links">
+                        <a href="acompanhar_entrega.html">Acompanhar entrega</a>
+                        <a href="fale_conosco.html">Fale conosco</a>
+                    </div>
+                </div>
+                <figure class="hero-foto">
+                    <!-- Foto de Joel Muniz, sob a licença Unsplash. -->
+                    <img src="voluntarios-home.jpg" width="1400" height="933" fetchpriority="high" alt="Voluntários carregando caixas de alimentos para doação">
+                </figure>
+            </div>
+        </section>
+
+        <!-- CATEGORIAS -->
+        <section class="sec-space">
+            <div class="sec-header">
+                <h2>Categorias</h2>
+                <a href="doacoes.php">Ver todas →</a>
+            </div>
+            <div class="grid-categorias">
+                <a href="doacoes.php?categoria=Roupas+femininas" class="cat-card">
+                    <div class="cat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 3h6l1 4 3 3-2 2-1.5-1.5L19 21H5l3.5-10.5L7 12l-2-2 3-3 1-4Z"></path>
+                            <path d="M9 7h6"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Roupas Femininas</strong>
+                        <span>Ver disponíveis</span>
+                    </div>
+                </a>
+                <a href="doacoes.php?categoria=Roupas+masculinas" class="cat-card">
+                    <div class="cat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m8 3 2 2h4l2-2 5 3-2 4-2-1v12H7V9l-2 1-2-4 5-3Z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Roupas Masculinas</strong>
+                        <span>Ver disponíveis</span>
+                    </div>
+                </a>
+                <a href="doacoes.php?categoria=Calçados" class="cat-card">
+                    <div class="cat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 16c2 0 3-2 4-5l3 2c2 1 3 1 5 2l4 1c1 .3 2 1 2 3H3v-3Z"></path>
+                            <path d="M11 13.5 13 12m0 2.5 2-1.5M3 19h18"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Calçados</strong>
+                        <span>Ver disponíveis</span>
+                    </div>
+                </a>
+                <a href="doacoes.php?categoria=Higiene" class="cat-card">
+                    <div class="cat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 3h4v3h-4zM10 6 8 8v12h8V8l-2-2M11 11h2m-1-1v2"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Higiene pessoal</strong>
+                        <span>Ver disponíveis</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- PRÉVIA DO CATÁLOGO -->
+        <section class="sec-space">
+            <div class="sec-header">
+                <div>
+                    <h2>O que você pode encontrar</h2>
+                    <p class="sec-intro">Imagens ilustrativas. Consulte a disponibilidade no catálogo.</p>
+                </div>
+                <a href="doacoes.php">Abrir catálogo completo →</a>
+            </div>
+            <div class="grid-produtos">
+                <article class="donation-card">
+                    <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&q=80&w=400" alt="Cobertores" loading="lazy">
+                    <div class="card-body">
+                        <span class="category-label">Agasalhos</span>
+                        <h3>Mantas e Cobertores</h3>
+                        <p>Explore doações para os dias mais frios.</p>
+                        <a href="doacoes.php" class="btn-card">Ver no Catálogo</a>
+                    </div>
+                </article>
+                <article class="donation-card">
+                    <img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&q=80&w=400" alt="Higiene" loading="lazy">
+                    <div class="card-body">
+                        <span class="category-label">Higiene</span>
+                        <h3>Kits de Higiene Pessoal</h3>
+                        <p>Procure itens de cuidado pessoal.</p>
+                        <a href="doacoes.php?categoria=Higiene" class="btn-card">Ver no Catálogo</a>
+                    </div>
+                </article>
+                <article class="donation-card">
+                    <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&q=80&w=400" alt="Roupas" loading="lazy">
+                    <div class="card-body">
+                        <span class="category-label">Vestuário</span>
+                        <h3>Roupas e Agasalhos</h3>
+                        <p>Encontre roupas compartilhadas pela comunidade.</p>
+                        <a href="doacoes.php" class="btn-card">Ver no Catálogo</a>
+                    </div>
+                </article>
+                <article class="donation-card">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=400" alt="Calçados" loading="lazy">
+                    <div class="card-body">
+                        <span class="category-label">Calçados</span>
+                        <h3>Tênis e Sapatos</h3>
+                        <p>Consulte os calçados cadastrados.</p>
+                        <a href="doacoes.php?categoria=Calçados" class="btn-card">Ver no Catálogo</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <strong style="color: var(--marrom); font-size: 18px;">Uni<span style="color: var(--laranja);">Bem</span></strong>
+                <p>Juntos, o bem se multiplica.</p>
+            </div>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                <a href="doacoes.php">Doações</a>
+                <a href="pix.html">Doar via PIX</a>
+                <a href="acompanhar_entrega.html">Acompanhar Entrega</a>
+                <a href="fale_conosco.html">Fale Conosco</a>
+                <a href="cadastro_parceiro.html">Seja Parceiro</a>
+                <a href="sobre.html">Sobre Nós</a>
+            </div>
+            <p>© 2026 UniBem. Conectando pessoas e boas ações.</p>
+        </div>
+    </footer>
+
+    <script>
+        fetch('sessao.php')
+            .then(r => r.json())
+            .then(data => {
+                if (data.logado) {
+                    const primeiroNome = (data.nome || 'Usuário').split(' ')[0];
+                    document.getElementById('auth-area').innerHTML = `
+                        <button class="auth-acento"><a href="novo_produto.php">+ Quero Doar</a></button>
+                        <button><a href="painel.php">Painel (${primeiroNome})</a></button>
+                        <button style="background: #75686A;"><a href="logout.php">Sair</a></button>
+                    `;
+                }
+            })
+            .catch(() => {});
+    </script>
+    <script src="acessibilidade.js?v=3"></script>
+</body>
+</html>

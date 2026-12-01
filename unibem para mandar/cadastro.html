@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniBem - Cadastro</title>
+<link rel="stylesheet" href="log.css?v=2">
+<link rel="stylesheet" href="menu.css?v=8">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="pagina-cadastro">
+<header class="topbar menu-auth">
+    <div class="topbar-inner">
+        <a class="brand" href="index.html">
+            <div class="brand-icon">♡</div>
+            <div><strong>Uni<span>Bem</span></strong><small>Juntos, o bem se multiplica.</small></div>
+        </a>
+        <div class="auth-buttons">
+            <a href="login.html">Entrar</a>
+        </div>
+    </div>
+</header>
+<main class="login-container">
+<section class="welcome"><div class="welcome-content">
+<h1>Crie sua conta!</h1><p class="subtitle">Cadastre-se para fazer parte da UniBem</p>
+<div class="decorative-circle"></div><div class="welcome-text">
+<h2>Juntos, o bem se multiplica.</h2>
+<p>Faça parte da UniBem e conecte-se a uma comunidade que acredita que pequenas atitudes podem transformar vidas.</p>
+</div></div></section>
+<section class="login-area"><div class="login-box">
+<h2>Criar conta</h2><p class="login-description">Preencha seus dados para se cadastrar</p>
+<form action="processa_cadastro_clientes.php" method="POST" enctype="multipart/form-data">
+    <div class="input-group"><label for="nome_usuario">Nome</label><div class="input-wrapper"><i class="fa-regular fa-user"></i><input type="text" name="nome_usuario" id="nome_usuario" placeholder="Digite seu nome" maxlength="255" required></div></div>
+    <div class="input-group"><label for="email">E-mail</label><div class="input-wrapper"><i class="fa-regular fa-envelope"></i><input type="email" name="email" id="email" placeholder="Digite seu e-mail" maxlength="100" required></div></div>
+    <div class="input-group"><label for="telefone">Telefone</label><div class="input-wrapper"><i class="fa-solid fa-phone"></i><input type="tel" name="telefone" id="telefone" placeholder="(XX) XXXXX-XXXX" maxlength="20"></div></div>
+    <div class="input-group"><label for="data_nasc">Data de nascimento</label><div class="input-wrapper data-wrapper"><input type="text" name="data_nasc" id="data_nasc" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" title="Use o formato dd/mm/aaaa" autocomplete="bday" required><input type="date" id="data_nasc_calendario" class="data-calendario" tabindex="-1" aria-hidden="true" min="1900-01-01"><button type="button" class="btn-calendario" id="btnCalendario" aria-label="Escolher data no calendário" title="Escolher no calendário"><i class="fa-regular fa-calendar"></i></button></div></div>
+    <div class="input-group"><label for="cep">CEP (somente números)</label><div class="input-wrapper"><input type="text" name="cep" id="cep" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="00000000" required></div></div>
+    <div class="input-group"><label for="endereco">Endereço</label><div class="input-wrapper"><input type="text" name="endereco" id="endereco" maxlength="255" placeholder="Rua, número e complemento" required></div></div>
+    <div class="input-group"><label for="estado">Estado</label><div class="input-wrapper"><select name="estado" id="estado" required><option value="">Selecione o estado</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div></div>
+    <div class="input-group"><label for="cidade">Cidade</label><div class="input-wrapper"><input type="text" name="cidade" id="cidade" maxlength="100" placeholder="Sua cidade" required></div></div>
+   
+    <!-- NOVO: Campo de Foto de Perfil adicionado -->
+    <div class="input-group"><label for="foto">Foto de Perfil</label><div class="input-wrapper"><input type="file" name="foto" id="foto" accept="image/*"></div></div>
+
+    <div class="input-group"><label for="senha">Senha</label><div class="input-wrapper"><i class="fa-solid fa-lock"></i><input type="password" name="senha" id="senha" minlength="8" placeholder="Mínimo de 8 caracteres" required><i class="fa-regular fa-eye password-eye" id="olhoSenha" onclick="mostrarSenha('senha','olhoSenha')"></i></div></div>
+   
+    <!-- CORRIGIDO: name, id e o gatilho da função JS modificados para 'confirmar_senha' -->
+    <div class="input-group"><label for="confirmar_senha">Confirmar senha</label><div class="input-wrapper"><i class="fa-solid fa-lock"></i><input type="password" name="confirmar_senha" id="confirmar_senha" minlength="8" placeholder="Digite a senha novamente" required><i class="fa-regular fa-eye password-eye" id="olhoConfirmarSenha" onclick="mostrarSenha('confirmar_senha','olhoConfirmarSenha')"></i></div></div>
+   
+    <input type="submit" value="Cadastrar" class="btn-login">
+    <p class="register">É uma instituição? <a href="cadastro_parceiro.html">Cadastre-se como parceiro</a></p>
+    <p class="register">Já possui uma conta? <a href="login.html">Fazer login</a></p>
+</form></div></section></main>
+<script>
+function mostrarSenha(idSenha,idOlho){const senha=document.getElementById(idSenha),olho=document.getElementById(idOlho);if(senha.type==="password"){senha.type="text";olho.classList.replace("fa-eye","fa-eye-slash");}else{senha.type="password";olho.classList.replace("fa-eye-slash","fa-eye");}}
+document.getElementById("data_nasc").addEventListener("input",function(){
+    const n=this.value.replace(/\D/g,"").slice(0,8);
+    this.value=n.length>4?n.slice(0,2)+"/"+n.slice(2,4)+"/"+n.slice(4):n.length>2?n.slice(0,2)+"/"+n.slice(2):n;
+});
+(function(){
+    const texto=document.getElementById("data_nasc"),cal=document.getElementById("data_nasc_calendario");
+    cal.max=new Date().toISOString().slice(0,10);
+    document.getElementById("btnCalendario").addEventListener("click",function(){
+        // Abre o calendário já na data digitada, se for válida
+        const m=texto.value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        if(m){cal.value=m[3]+"-"+m[2]+"-"+m[1];}
+        if(cal.showPicker){try{cal.showPicker();return;}catch(e){}}
+        cal.focus();cal.click();
+    });
+    cal.addEventListener("change",function(){
+        if(!cal.value)return;
+        const p=cal.value.split("-");
+        texto.value=p[2]+"/"+p[1]+"/"+p[0];
+        texto.focus();
+    });
+})();
+</script>
+<script src="acessibilidade.js?v=3"></script>
+</body></html>

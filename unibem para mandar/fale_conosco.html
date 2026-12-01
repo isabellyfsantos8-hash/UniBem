@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniBem | Fale Conosco</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .badge-tempo {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #F4E2D0;
+            color: var(--laranja-hover);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid #EBD0B5;
+            margin-bottom: 18px;
+        }
+
+        .suporte-grid-principal {
+            background: #fff;
+            border: 1px solid var(--linha);
+            border-radius: 24px;
+            padding: 32px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .suporte-grid-principal h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--marrom);
+            margin: 6px 0 18px;
+        }
+
+        /* Lista de Dúvidas Frequentes */
+        .faq-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: #fff;
+            border: 1px solid var(--linha);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .faq-item:hover {
+            border-color: var(--laranja);
+            box-shadow: 0 6px 16px rgba(92, 30, 40, 0.04);
+        }
+
+        .faq-header {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .faq-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .faq-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--bege-claro);
+            border: 1px solid var(--bege);
+            color: var(--marrom);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .faq-texto strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--texto);
+            margin-bottom: 2px;
+        }
+
+        .faq-texto span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .faq-chevron {
+            color: var(--texto);
+            font-size: 14px;
+            transition: transform 0.25s;
+        }
+
+        .faq-item.aberto .faq-chevron {
+            transform: rotate(90deg);
+            color: var(--laranja);
+        }
+
+        .faq-resposta {
+            display: none;
+            padding: 12px 18px 16px 76px;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.65;
+            border-top: 1px dashed var(--linha);
+            background: var(--fundo);
+        }
+
+        .faq-item.aberto .faq-resposta {
+            display: block;
+        }
+
+        /* Coluna Direita: Fale com a gente no chat / WhatsApp */
+        .painel-chat-suporte {
+            background: var(--bege-claro);
+            border: 1px solid var(--bege);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .painel-chat-suporte h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--marrom);
+        }
+
+        .painel-chat-suporte p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .chat-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--linha);
+            background: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--texto);
+        }
+
+        .chat-textarea {
+            width: 100%;
+            min-height: 135px;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid var(--linha);
+            background: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--texto);
+            resize: vertical;
+        }
+
+        .chat-input:focus,
+        .chat-textarea:focus {
+            outline: none;
+            border-color: var(--laranja);
+        }
+
+        .btn-whatsapp-full {
+            width: 100%;
+            padding: 13px 20px;
+            background: #25D366;
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-whatsapp-full:hover {
+            background: #1EBE5D;
+        }
+
+        @media (max-width: 900px) {
+            .suporte-grid-principal {
+                grid-template-columns: 1fr;
+            }
+            .faq-resposta {
+                padding-left: 18px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="menu.css?v=8">
+</head>
+<body>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html">
+                <div class="brand-icon">♡</div>
+                <div>
+                    <strong>Uni<span>Bem</span></strong>
+                    <small>Juntos, o bem se multiplica.</small>
+                </div>
+            </a>
+
+            <nav class="app-nav">
+                <a href="index.html">Início</a>
+                <a href="doacoes.php">Doações</a>
+                <a href="pix.html">Doar via PIX</a>
+                <a href="acompanhar_entrega.html">Acompanhar Entrega</a>
+                <a href="fale_conosco.html" class="ativo">Fale Conosco</a>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="seja_unibem.html">Seja Unibem</a>
+            </nav>
+
+            <!-- Área dinâmica controlada por sessao.php -->
+            <div class="auth-buttons" id="auth-area">
+                <button><a href="login.html">Entrar</a></button>
+                <button class="auth-acento"><a href="cadastro.html">Cadastrar</a></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- BANNER PRINCIPAL (Mesmo padrão e largura do Sobre Nós) -->
+        <section class="sec-space" style="margin-top: 16px;">
+            <div class="sobre-banner">
+                <div>
+                    <span style="color: var(--rosa); font-weight: 700; font-size: 14px;">Fale conosco • Atendimento UniBem</span>
+                    <h2>Olá! Como podemos ajudar?</h2>
+                    <p style="font-weight: 700; font-size: 15px; color: var(--texto); margin-bottom: 10px;">
+                        Nossa equipe está pronta para tirar suas dúvidas e te ajudar no que for preciso.
+                    </p>
+                    <div class="badge-tempo">
+                        <i class="fa-regular fa-clock"></i> Tempo médio de resposta: em até 2 horas
+                    </div>
+                    <div class="hero-actions">
+                        <a href="#secao-chat" class="btn-laranja">Iniciar conversa →</a>
+                        <a href="index.html" class="btn-card" style="width: auto; padding: 12px 20px;">Voltar ao início</a>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80" alt="Atendimento UniBem" class="sobre-img">
+            </div>
+
+            <!-- FAIXA DE CANAIS E COMPROMISSO -->
+            <div class="sobre-pilares">
+                <div>
+                    <strong>Atendimento Humanizado</strong>
+                    <span>Suporte próximo para doadores e beneficiários.</span>
+                </div>
+                <div>
+                    <strong>Acompanhamento Ágil</strong>
+                    <span>Ajuda rápida com entregas e solicitações.</span>
+                </div>
+                <div>
+                    <strong>WhatsApp Direto</strong>
+                    <span>Atendimento pelo número (11) 97798-4420.</span>
+                </div>
+                <div>
+                    <strong>Comunidade Segura</strong>
+                    <span>Canal aberto para dúvidas e sugestões.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO PRINCIPAL: DÚVIDAS FREQUENTES + CHAT WHATSAPP -->
+        <section id="secao-chat" class="sec-space">
+            <div class="suporte-grid-principal">
+                <!-- Coluna Esquerda: Dúvidas Frequentes -->
+                <div>
+                    <span class="category-label">❓ Central de Ajuda</span>
+                    <h2>Dúvidas frequentes</h2>
+
+                    <div class="faq-lista">
+                        <div class="faq-item">
+                            <button type="button" class="faq-header" onclick="toggleFaq(this)">
+                                <div class="faq-left">
+                                    <div class="faq-icon"><i class="fa-solid fa-cube"></i></div>
+                                    <div class="faq-texto">
+                                        <strong>Minha entrega</strong>
+                                        <span>Dúvidas sobre o status ou prazo da entrega</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right faq-chevron"></i>
+                            </button>
+                            <div class="faq-resposta">
+                                Você pode acompanhar cada etapa da sua solicitação diretamente na tela <strong>Acompanhar Entrega</strong> ou pelo seu <strong>Painel do Usuário</strong>. O prazo médio após a aprovação é de até 5 dias úteis.
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-header" onclick="toggleFaq(this)">
+                                <div class="faq-left">
+                                    <div class="faq-icon"><i class="fa-solid fa-shirt"></i></div>
+                                    <div class="faq-texto">
+                                        <strong>Itens e doações</strong>
+                                        <span>Perguntas sobre doações ou solicitações de itens</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right faq-chevron"></i>
+                            </button>
+                            <div class="faq-resposta">
+                                Todas as doações cadastradas passam por validação. Após solicitar um item em <strong>Doações</strong>, o doador ou instituição parceira analisa o pedido e libera a retirada ou envio.
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-header" onclick="toggleFaq(this)">
+                                <div class="faq-left">
+                                    <div class="faq-icon"><i class="fa-regular fa-user"></i></div>
+                                    <div class="faq-texto">
+                                        <strong>Minha conta</strong>
+                                        <span>Login, cadastro e dados da conta</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right faq-chevron"></i>
+                            </button>
+                            <div class="faq-resposta">
+                                Para atualizar seu endereço de entrega, telefone ou foto de perfil, acesse a opção <strong>Painel</strong> no menu superior após fazer login na sua conta UniBem.
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-header" onclick="toggleFaq(this)">
+                                <div class="faq-left">
+                                    <div class="faq-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                    <div class="faq-texto">
+                                        <strong>Problemas técnicos</strong>
+                                        <span>Erros, falhas ou dificuldades no aplicativo</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right faq-chevron"></i>
+                            </button>
+                            <div class="faq-resposta">
+                                Caso encontre alguma instabilidade ao cadastrar um item ou gerar seu QR Code PIX, descreva o ocorrido no chat ao lado que nossa equipe técnica analisará imediatamente.
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-header" onclick="toggleFaq(this)">
+                                <div class="faq-left">
+                                    <div class="faq-icon"><i class="fa-regular fa-message"></i></div>
+                                    <div class="faq-texto">
+                                        <strong>Outros assuntos</strong>
+                                        <span>Fale sobre outro tema</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right faq-chevron"></i>
+                            </button>
+                            <div class="faq-resposta">
+                                Quer sugerir uma parceria institucional, campanha solidária ou enviar um elogio? Escreva sua mensagem no formulário ao lado e retornaremos em até 2 horas.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Fale com a gente no chat -->
+                <div class="painel-chat-suporte">
+                    <span class="category-label">💬 Atendimento Direto</span>
+                    <h3>Fale com a gente no chat</h3>
+                    <p>Envie sua mensagem diretamente para o WhatsApp oficial do UniBem: <strong>(11) 97798-4420</strong>.</p>
+
+                    <form id="form-suporte" onsubmit="enviarParaWhatsApp(event)" style="display: flex; flex-direction: column; gap: 12px;">
+                        <input type="text" id="nome-remetente" class="chat-input" placeholder="Seu nome" required>
+
+                        <textarea id="mensagem-chat" class="chat-textarea" placeholder="Escreva aqui sua dúvida, código da solicitação ou mensagem..." required></textarea>
+
+                        <button type="submit" class="btn-whatsapp-full">
+                            <i class="fa-brands fa-whatsapp" style="font-size: 18px;"></i> Enviar no WhatsApp
+                        </button>
+
+                        <a href="index.html" class="btn-card" style="padding: 12px;">Voltar ao início</a>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <strong style="color: var(--marrom); font-size: 18px;">Uni<span style="color: var(--laranja);">Bem</span></strong>
+                <p>Juntos, o bem se multiplica.</p>
+            </div>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                <a href="index.html">Início</a>
+                <a href="doacoes.php">Doações</a>
+                <a href="pix.html">Doar via PIX</a>
+                <a href="acompanhar_entrega.html">Acompanhar Entrega</a>
+                <a href="fale_conosco.html">Fale Conosco</a>
+                <a href="cadastro_parceiro.html">Seja Parceiro</a>
+                <a href="sobre.html">Sobre Nós</a>
+            </div>
+            <p>© 2026 UniBem. Conectando pessoas e boas ações.</p>
+        </div>
+    </footer>
+
+    <script>
+        fetch('sessao.php')
+            .then(r => r.json())
+            .then(data => {
+                if (data.logado) {
+                    const primeiroNome = (data.nome || 'Usuário').split(' ')[0];
+                    document.getElementById('auth-area').innerHTML = `
+                        <button class="auth-acento"><a href="novo_produto.php">+ Quero Doar</a></button>
+                        <button><a href="painel.php">Painel (${primeiroNome})</a></button>
+                        <button style="background: #75686A;"><a href="logout.php">Sair</a></button>
+                    `;
+                    if (data.nome) document.getElementById('nome-remetente').value = data.nome;
+                }
+            })
+            .catch(() => {});
+
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const estavaAberto = item.classList.contains('aberto');
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('aberto'));
+            if (!estavaAberto) {
+                item.classList.add('aberto');
+            }
+        }
+
+        function enviarParaWhatsApp(e) {
+            e.preventDefault();
+
+            const nome = document.getElementById('nome-remetente').value.trim();
+            const mensagem = document.getElementById('mensagem-chat').value.trim();
+
+            if (!nome || !mensagem) return;
+
+            const numeroWhatsApp = '5511977984420';
+            const textoFormatado = `Olá, equipe *UniBem*! Me chamo *${nome}*.\n\n${mensagem}`;
+            const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(textoFormatado)}`;
+
+            window.open(urlWhatsApp, '_blank');
+        }
+    </script>
+    <script src="acessibilidade.js?v=3"></script>
+</body>
+</html>

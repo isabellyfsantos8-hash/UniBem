@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniBem | Localização</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+--brown: #5C1E28;
+--brown-2: #7A3038;
+--rose: #9B6B6F;
+--orange: #F27405;
+--orange-2: #A65424;
+--cream: #F2DCC2;
+--cream-light: #FBF7F3;
+--text: #34282A;
+--muted: #75686A;
+--white: #FFFFFF;
+--line: #E7DDDB;
+--shadow: 0 12px 35px rgba(92, 30, 40, .08);
+--font-scale: 1;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+scroll-behavior: smooth;
+font-size: calc(16px * var(--font-scale));
+}
+body {
+font-family: "Inter", Arial, sans-serif;
+background: #FCFAF8;
+color: var(--text);
+transition: background-color 0.25s ease, color 0.25s ease;
+}
+a {
+color: inherit;
+text-decoration: none;
+}
+button,
+input,
+select {
+font: inherit;
+}
+.page {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+}
+/* Header / Topbar Desktop padrão UniBem */
+.topbar {
+position: sticky;
+top: 0;
+z-index: 50;
+background: rgba(255, 255, 255, .96);
+backdrop-filter: blur(14px);
+border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+width: min(1380px, calc(100% - 64px));
+min-height: 78px;
+margin: auto;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 35px;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 10px;
+min-width: 215px;
+}
+.brand strong {
+display: block;
+font-size: 1.56rem;
+letter-spacing: -.8px;
+color: var(--brown);
+}
+.brand strong span,
+.footer-brand strong span {
+color: var(--orange);
+}
+.brand small {
+display: block;
+color: var(--muted);
+font-size: 0.65rem;
+font-weight: 500;
+margin-top: -2px;
+}
+.main-nav {
+display: flex;
+align-items: center;
+gap: 32px;
+}
+.main-nav a {
+position: relative;
+color: #67595B;
+font-size: 0.875rem;
+font-weight: 600;
+padding: 28px 0;
+transition: color 0.2s ease;
+}
+.main-nav a:hover,
+.main-nav a.active {
+color: var(--brown);
+}
+.main-nav a.active::after {
+content: "";
+position: absolute;
+left: 0;
+right: 0;
+bottom: 18px;
+height: 3px;
+border-radius: 10px;
+background: var(--orange);
+}
+.user-area {
+display: flex;
+align-items: center;
+gap: 18px;
+}
+.icon-button {
+width: 40px;
+height: 40px;
+border: 1px solid var(--line);
+border-radius: 50%;
+background: white;
+color: var(--brown);
+position: relative;
+cursor: pointer;
+font-size: 1.25rem;
+display: grid;
+place-items: center;
+transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.icon-button:hover {
+transform: scale(1.04);
+border-color: var(--rose);
+}
+.notification {
+position: absolute;
+width: 8px;
+height: 8px;
+right: 7px;
+top: 7px;
+border-radius: 50%;
+background: var(--orange);
+border: 2px solid white;
+}
+.user {
+display: flex;
+align-items: center;
+gap: 9px;
+cursor: pointer;
+}
+.avatar {
+width: 38px;
+height: 38px;
+border-radius: 50%;
+display: grid;
+place-items: center;
+background: var(--cream);
+color: var(--brown);
+font-size: 0.75rem;
+font-weight: 800;
+}
+.user small {
+display: block;
+font-size: 0.625rem;
+color: var(--muted);
+}
+.user strong {
+display: block;
+font-size: 0.8125rem;
+color: var(--text);
+}
+.chevron {
+color: var(--muted);
+margin-left: 2px;
+font-size: 0.75rem;
+}
+/* Container Principal */
+main {
+width: min(1380px, calc(100% - 64px));
+margin: 34px auto 70px;
+flex: 1;
+}
+/* Cabeçalho da Página de Localização */
+.location-header {
+display: flex;
+flex-wrap: wrap;
+align-items: flex-end;
+justify-content: space-between;
+gap: 24px;
+margin-bottom: 26px;
+}
+.page-title-group {
+display: flex;
+align-items: flex-start;
+gap: 14px;
+}
+.back-btn {
+width: 40px;
+height: 40px;
+margin-top: 4px;
+border-radius: 12px;
+border: 1px solid var(--line);
+background: white;
+color: var(--brown);
+display: grid;
+place-items: center;
+font-size: 1.1rem;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+.back-btn:hover {
+background: var(--cream-light);
+border-color: var(--rose);
+transform: translateX(-2px);
+}
+.page-title-group h1 {
+color: var(--brown);
+font-size: clamp(1.85rem, 2.6vw, 2.35rem);
+font-weight: 800;
+letter-spacing: -0.9px;
+line-height: 1.1;
+}
+.page-title-group p {
+color: var(--muted);
+font-size: 0.9rem;
+margin-top: 6px;
+}
+/* Barra de Controles: Minha Localização + Filtros */
+.controls-bar {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 18px;
+background: white;
+border: 1px solid var(--line);
+border-radius: 18px;
+padding: 16px 22px;
+box-shadow: 0 6px 22px rgba(92, 30, 40, 0.04);
+margin-bottom: 26px;
+}
+.my-location-box {
+display: flex;
+align-items: center;
+gap: 14px;
+flex: 1 1 320px;
+max-width: 460px;
+padding: 10px 16px;
+border: 1px solid #DFD2CF;
+border-radius: 13px;
+background: #FCFAF8;
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.my-location-box:focus-within {
+border-color: var(--brown);
+box-shadow: 0 0 0 3px rgba(92, 30, 40, 0.08);
+background: white;
+}
+.pin-circle {
+width: 38px;
+height: 38px;
+border-radius: 50%;
+background: var(--cream);
+color: var(--brown);
+display: grid;
+place-items: center;
+flex-shrink: 0;
+}
+.pin-circle svg {
+width: 20px;
+height: 20px;
+stroke: var(--brown);
+}
+.my-location-info {
+flex: 1;
+min-width: 0;
+}
+.my-location-info label {
+display: block;
+font-size: 0.72rem;
+font-weight: 700;
+color: var(--brown);
+margin-bottom: 2px;
+}
+.my-location-input {
+width: 100%;
+border: none;
+background: transparent;
+color: var(--muted);
+font-size: 0.85rem;
+font-weight: 500;
+outline: none;
+}
+.my-location-input:focus {
+color: var(--text);
+}
+.btn-gps {
+border: 1px solid var(--line);
+background: white;
+color: var(--brown);
+padding: 7px 11px;
+border-radius: 8px;
+font-size: 0.72rem;
+font-weight: 700;
+cursor: pointer;
+white-space: nowrap;
+transition: all 0.2s ease;
+}
+.btn-gps:hover {
+background: var(--cream-light);
+border-color: var(--rose);
+}
+/* Botões de Filtro (Todas, Roupas, Higiene, Calçados) */
+.filter-pills {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 10px;
+}
+.filter-pill {
+padding: 10px 20px;
+border-radius: 10px;
+border: 1px solid var(--line);
+background: white;
+color: var(--text);
+font-size: 0.82rem;
+font-weight: 700;
+cursor: pointer;
+box-shadow: 0 3px 10px rgba(92, 30, 40, 0.04);
+transition: all 0.2s ease;
+}
+.filter-pill:hover {
+border-color: var(--rose);
+transform: translateY(-1px);
+}
+.filter-pill.active {
+background: var(--brown);
+color: white;
+border-color: var(--brown);
+box-shadow: 0 6px 16px rgba(92, 30, 40, 0.22);
+}
+/* Layout Split View Desktop: Lista à esquerda + Mapa à direita */
+.split-workspace {
+display: grid;
+grid-template-columns: 440px 1fr;
+gap: 24px;
+align-items: stretch;
+min-height: 610px;
+}
+/* Coluna Esquerda: Instituições Próximas */
+.institutions-panel {
+background: white;
+border: 1px solid var(--line);
+border-radius: 20px;
+padding: 24px 22px 28px;
+box-shadow: var(--shadow);
+position: relative;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+}
+.panel-heading {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 18px;
+position: relative;
+z-index: 2;
+}
+.panel-heading h2 {
+color: var(--rose);
+font-size: 1.05rem;
+font-weight: 700;
+letter-spacing: -0.2px;
+}
+.count-badge {
+font-size: 0.72rem;
+font-weight: 700;
+color: var(--brown);
+background: var(--cream-light);
+border: 1px solid var(--line);
+padding: 4px 10px;
+border-radius: 99px;
+}
+.institutions-list {
+display: flex;
+flex-direction: column;
+gap: 14px;
+position: relative;
+z-index: 2;
+}
+.institution-card {
+border: 1.5px solid #E5D9D7;
+border-radius: 14px;
+padding: 16px 18px;
+background: rgba(255, 255, 255, 0.96);
+cursor: pointer;
+transition: all 0.22s ease;
+position: relative;
+}
+.institution-card:hover {
+border-color: var(--rose);
+transform: translateY(-2px);
+box-shadow: 0 8px 20px rgba(92, 30, 40, 0.07);
+}
+.institution-card.selected {
+border-color: var(--brown);
+background: #FFFBF8;
+box-shadow: 0 10px 24px rgba(92, 30, 40, 0.11);
+}
+.institution-card.selected::before {
+content: "";
+position: absolute;
+left: 0;
+top: 12px;
+bottom: 12px;
+width: 4px;
+border-radius: 0 4px 4px 0;
+background: var(--orange);
+}
+.inst-top {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+}
+.inst-pin {
+width: 32px;
+height: 32px;
+border-radius: 50%;
+background: var(--cream-light);
+border: 1px solid var(--line);
+display: grid;
+place-items: center;
+flex-shrink: 0;
+margin-top: 2px;
+transition: background 0.2s ease;
+}
+.institution-card.selected .inst-pin {
+background: var(--brown);
+}
+.inst-pin svg {
+width: 17px;
+height: 17px;
+stroke: var(--brown);
+transition: stroke 0.2s ease;
+}
+.institution-card.selected .inst-pin svg {
+stroke: white;
+}
+.inst-main {
+flex: 1;
+min-width: 0;
+}
+.inst-title-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+flex-wrap: wrap;
+}
+.inst-title-row h3 {
+font-size: 0.94rem;
+font-weight: 700;
+color: var(--text);
+}
+.distance-badge {
+background: var(--rose);
+color: white;
+font-size: 0.7rem;
+font-weight: 700;
+padding: 3px 9px;
+border-radius: 6px;
+letter-spacing: 0.2px;
+white-space: nowrap;
+}
+.institution-card.selected .distance-badge {
+background: var(--brown);
+}
+.inst-categories {
+margin-top: 5px;
+font-size: 0.78rem;
+font-weight: 500;
+color: var(--muted);
+}
+.inst-address {
+margin-top: 8px;
+font-size: 0.73rem;
+color: #8A7C7E;
+display: flex;
+align-items: center;
+gap: 5px;
+}
+.inst-actions {
+margin-top: 12px;
+padding-top: 10px;
+border-top: 1px dashed var(--line);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+}
+.inst-status {
+font-size: 0.7rem;
+font-weight: 600;
+color: #2E7D4E;
+display: inline-flex;
+align-items: center;
+gap: 5px;
+}
+.inst-status::before {
+content: "";
+width: 7px;
+height: 7px;
+border-radius: 50%;
+background: #2E7D4E;
+}
+.btn-route {
+background: var(--cream);
+color: var(--brown);
+border: none;
+padding: 6px 12px;
+border-radius: 7px;
+font-size: 0.72rem;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+.institution-card.selected .btn-route,
+.btn-route:hover {
+background: var(--brown);
+color: white;
+}
+/* Ornamento Floral Delicado */
+.floral-ornament {
+position: absolute;
+right: -8px;
+bottom: -10px;
+width: 165px;
+height: 165px;
+pointer-events: none;
+opacity: 0.72;
+z-index: 1;
+}
+.empty-state {
+text-align: center;
+padding: 36px 16px;
+color: var(--muted);
+font-size: 0.85rem;
+border: 1px dashed var(--line);
+border-radius: 14px;
+background: var(--cream-light);
+}
+/* Coluna Direita: Mapa Interativo Desktop */
+.map-panel {
+background: #E9ECE8;
+border: 1px solid var(--line);
+border-radius: 20px;
+overflow: hidden;
+position: relative;
+box-shadow: var(--shadow);
+min-height: 580px;
+display: flex;
+flex-direction: column;
+}
+.map-viewport {
+position: relative;
+width: 100%;
+height: 100%;
+flex: 1;
+overflow: hidden;
+user-select: none;
+}
+.map-canvas-wrapper {
+width: 100%;
+height: 100%;
+transform-origin: center center;
+transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.map-svg {
+width: 100%;
+height: 100%;
+display: block;
+}
+/* Animação suave da linha de rota azul */
+.route-line-animated {
+stroke-dasharray: 10 6;
+animation: dashFlow 18s linear infinite;
+}
+@keyframes dashFlow {
+to {
+stroke-dashoffset: -240;
+}
+}
+/* Pins interativos sobre o mapa */
+.map-pin-node {
+cursor: pointer;
+transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.map-pin-node:hover {
+filter: brightness(1.06);
+}
+/* Controles de Zoom do Mapa */
+.map-zoom-controls {
+position: absolute;
+top: 20px;
+right: 20px;
+z-index: 10;
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+.zoom-btn {
+width: 40px;
+height: 40px;
+border-radius: 11px;
+border: 1px solid var(--line);
+background: rgba(255, 255, 255, 0.96);
+color: var(--brown);
+font-size: 1.2rem;
+font-weight: 700;
+cursor: pointer;
+display: grid;
+place-items: center;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+transition: all 0.2s ease;
+}
+.zoom-btn:hover {
+background: var(--brown);
+color: white;
+}
+/* Legenda superior esquerda do mapa */
+.map-legend {
+position: absolute;
+top: 20px;
+left: 20px;
+z-index: 10;
+background: rgba(255, 255, 255, 0.94);
+backdrop-filter: blur(8px);
+border: 1px solid var(--line);
+border-radius: 12px;
+padding: 10px 14px;
+display: flex;
+align-items: center;
+gap: 16px;
+font-size: 0.74rem;
+font-weight: 600;
+color: var(--text);
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+.legend-item {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+}
+.dot-you {
+width: 11px;
+height: 11px;
+border-radius: 50%;
+background: #D9383A;
+border: 2px solid white;
+box-shadow: 0 0 0 1.5px #D9383A;
+}
+.dot-inst {
+width: 11px;
+height: 11px;
+border-radius: 50%;
+background: #2E8B57;
+border: 2px solid white;
+box-shadow: 0 0 0 1.5px #2E8B57;
+}
+/* Card flutuante inferior de Detalhes da Rota Selecionada */
+.route-summary-card {
+position: absolute;
+left: 20px;
+right: 20px;
+bottom: 20px;
+z-index: 10;
+background: rgba(255, 255, 255, 0.97);
+backdrop-filter: blur(12px);
+border: 1px solid var(--line);
+border-radius: 16px;
+padding: 16px 22px;
+box-shadow: 0 12px 32px rgba(92, 30, 40, 0.14);
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+}
+.route-info {
+display: flex;
+align-items: center;
+gap: 14px;
+}
+.route-icon-box {
+width: 46px;
+height: 46px;
+border-radius: 12px;
+background: var(--cream);
+color: var(--brown);
+display: grid;
+place-items: center;
+font-size: 1.35rem;
+flex-shrink: 0;
+}
+.route-details small {
+display: block;
+font-size: 0.68rem;
+font-weight: 800;
+letter-spacing: 0.8px;
+text-transform: uppercase;
+color: var(--orange-2);
+}
+.route-details strong {
+display: block;
+font-size: 1rem;
+color: var(--brown);
+margin: 2px 0;
+}
+.route-details span {
+font-size: 0.78rem;
+color: var(--muted);
+}
+.route-cta-group {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.route-metric {
+text-align: right;
+padding-right: 12px;
+border-right: 1px solid var(--line);
+}
+.route-metric strong {
+display: block;
+font-size: 0.95rem;
+color: var(--brown);
+}
+.route-metric span {
+font-size: 0.7rem;
+color: var(--muted);
+}
+.btn-confirm-delivery {
+background: var(--brown);
+color: white;
+border: none;
+padding: 12px 20px;
+border-radius: 10px;
+font-size: 0.82rem;
+font-weight: 700;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+transition: background 0.2s ease, transform 0.2s ease;
+}
+.btn-confirm-delivery:hover {
+background: var(--brown-2);
+transform: translateY(-1px);
+}
+/* Rodapé padrão UniBem */
+footer {
+border-top: 1px solid var(--line);
+background: white;
+padding: 35px max(32px, calc((100% - 1380px) / 2));
+display: grid;
+grid-template-columns: 1fr auto 1fr;
+align-items: center;
+gap: 25px;
+}
+.footer-brand strong {
+color: var(--brown);
+font-size: 1.4375rem;
+}
+.footer-brand p {
+color: var(--muted);
+font-size: 0.68rem;
+margin-top: 3px;
+}
+.footer-links {
+display: flex;
+gap: 25px;
+}
+.footer-links a {
+font-size: 0.75rem;
+color: var(--muted);
+}
+.footer-links a:hover {
+color: var(--brown);
+}
+.copyright {
+text-align: right;
+color: #95898A;
+font-size: 0.625rem;
+}
+/* Botões Flutuantes de Acessibilidade */
+.acessibilidade-botoes {
+position: fixed;
+top: 120px;
+right: 20px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+z-index: 9999;
+}
+.acess-btn {
+width: 56px;
+height: 56px;
+border: 2px solid white;
+border-radius: 50%;
+background: #8b3548;
+color: white;
+font-size: 25px;
+cursor: pointer;
+box-shadow: 0 3px 14px rgba(0, 0, 0, .18);
+display: grid;
+place-items: center;
+transition: background .2s ease, transform .2s ease;
+}
+.acess-btn:hover {
+background: #f27405;
+transform: scale(1.05);
+}
+.acess-btn.falando {
+background: #f27405;
+animation: pulseAudio 1.2s infinite;
+}
+@keyframes pulseAudio {
+0%, 100% { box-shadow: 0 0 0 0 rgba(242, 116, 5, 0.55); }
+50% { box-shadow: 0 0 0 10px rgba(242, 116, 5, 0); }
+}
+.painel-acessibilidade {
+position: fixed;
+top: 120px;
+right: 88px;
+z-index: 10000;
+width: 270px;
+padding: 20px;
+background: #fffaf7;
+color: #54232e;
+border: 2px solid #9b6b6f;
+border-radius: 16px;
+box-shadow: 0 8px 25px rgba(0, 0, 0, .18);
+}
+.painel-acessibilidade[hidden] {
+display: none !important;
+}
+.painel-acessibilidade h3 {
+margin: 4px 0 14px;
+color: #54232e;
+font-size: 1rem;
+}
+.painel-acessibilidade button:not(.fechar-acess) {
+display: block;
+width: 100%;
+margin-top: 10px;
+padding: 11px 12px;
+background: #8b3548;
+color: white;
+border: none;
+border-radius: 8px;
+font-size: 0.85rem;
+font-weight: 600;
+cursor: pointer;
+text-align: left;
+transition: background 0.2s ease;
+}
+.painel-acessibilidade button:not(.fechar-acess):hover {
+background: #f27405;
+}
+.fechar-acess {
+float: right;
+border: none;
+background: transparent;
+color: #54232e;
+font-size: 24px;
+line-height: 1;
+cursor: pointer;
+}
+/* Toast de Feedback */
+.toast-container {
+position: fixed;
+bottom: 24px;
+left: 50%;
+transform: translateX(-50%) translateY(100px);
+background: var(--brown);
+color: white;
+padding: 13px 22px;
+border-radius: 12px;
+font-size: 0.85rem;
+font-weight: 600;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+z-index: 11000;
+opacity: 0;
+pointer-events: none;
+transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.toast-container.show {
+opacity: 1;
+transform: translateX(-50%) translateY(0);
+}
+/* Modo Alto Contraste */
+body.alto-contraste {
+background: #000 !important;
+color: #fff !important;
+}
+body.alto-contraste .topbar,
+body.alto-contraste footer,
+body.alto-contraste .controls-bar,
+body.alto-contraste .my-location-box,
+body.alto-contraste .institutions-panel,
+body.alto-contraste .institution-card,
+body.alto-contraste .map-panel,
+body.alto-contraste .map-legend,
+body.alto-contraste .route-summary-card,
+body.alto-contraste .painel-acessibilidade,
+body.alto-contraste main h1,
+body.alto-contraste main h2,
+body.alto-contraste main h3,
+body.alto-contraste main p,
+body.alto-contraste main span,
+body.alto-contraste main strong,
+body.alto-contraste main label {
+background: #000 !important;
+color: #fff !important;
+border-color: #fff !important;
+box-shadow: none !important;
+}
+body.alto-contraste a,
+body.alto-contraste button,
+body.alto-contraste input {
+background: #000 !important;
+color: #ff0 !important;
+border: 1px solid #ff0 !important;
+}
+/* Responsividade */
+@media (max-width: 1100px) {
+.split-workspace {
+grid-template-columns: 390px 1fr;
+}
+.main-nav {
+gap: 18px;
+}
+}
+@media (max-width: 880px) {
+.topbar-inner,
+main {
+width: min(100% - 30px, 720px);
+}
+.main-nav {
+display: none;
+}
+.split-workspace {
+grid-template-columns: 1fr;
+}
+.map-panel {
+min-height: 460px;
+}
+footer {
+grid-template-columns: 1fr;
+text-align: center;
+}
+.footer-links {
+justify-content: center;
+}
+.copyright {
+text-align: center;
+}
+}
+@media (max-width: 560px) {
+.topbar-inner { min-height: 65px; }
+.user strong { display: none; }
+.brand { min-width: 0; }
+.route-summary-card {
+flex-direction: column;
+align-items: flex-start;
+}
+.route-cta-group {
+width: 100%;
+justify-content: space-between;
+}
+}
+</style>
+<link rel="stylesheet" href="menu.css?v=8">
+</head>
+<body>
+<div class="page">
+<!-- Cabeçalho Desktop UniBem -->
+<header class="topbar">
+<div class="topbar-inner">
+<a class="brand" href="index.html">
+<div>
+<strong>Uni<span>Bem</span></strong>
+<small>Juntos, o bem se multiplica.</small>
+</div>
+</a>
+<nav class="main-nav" aria-label="Navegação principal">
+<a href="index.html">Início</a>
+<a href="doacoes.php">Doações</a>
+<a href="pix.html">Doar via PIX</a>
+<a href="acompanhar_entrega.html">Acompanhar Entrega</a>
+<a class="active" href="localizacao.html">Localização</a>
+<a href="fale_conosco.html">Fale Conosco</a>
+<a href="sobre.html">Sobre nós</a>
+<a href="seja_unibem.html">Seja Unibem</a>
+</nav>
+<div class="user-area">
+<button class="icon-button" id="btnNotificacao" type="button" aria-label="Notificações">
+♡<span class="notification"></span>
+</button>
+<div class="user" title="Perfil de Maria Silva">
+<div class="avatar">MS</div>
+<div>
+<small>Olá,</small>
+<strong>Maria Silva</strong>
+</div>
+<span class="chevron">▾</span>
+</div>
+</div>
+</div>
+</header>
+
+<main>
+<!-- Título e Subtítulo fiéis ao protótipo -->
+<div class="location-header">
+<div class="page-title-group">
+<a href="index.html" class="back-btn" aria-label="Voltar para o início" title="Voltar para o início">‹</a>
+<div>
+<h1>Localização</h1>
+<p>Encontre pessoas próximas a você e faça a diferença!</p>
+</div>
+</div>
+</div>
+
+<!-- Barra de Minha Localização + Filtros por Categoria -->
+<section class="controls-bar" aria-label="Configurar localização e filtros">
+<div class="my-location-box">
+<div class="pin-circle" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11z"></path>
+<circle cx="12" cy="10" r="2.5"></circle>
+</svg>
+</div>
+<div class="my-location-info">
+<label for="inputMinhaLocalizacao">Minha localização</label>
+<input
+type="text"
+id="inputMinhaLocalizacao"
+class="my-location-input"
+value="São Paulo, SP"
+aria-label="Minha localização atual">
+</div>
+<button type="button" class="btn-gps" id="btnAtualizarLocal" title="Atualizar ponto de partida">
+Atualizar
+</button>
+</div>
+<div class="filter-pills" role="group" aria-label="Filtrar instituições por categoria">
+<button type="button" class="filter-pill active" data-filter="todas">Todas</button>
+<button type="button" class="filter-pill" data-filter="roupas">Roupas</button>
+<button type="button" class="filter-pill" data-filter="higiene">Higiene</button>
+<button type="button" class="filter-pill" data-filter="calcados">Calçados</button>
+</div>
+</section>
+
+<!-- Área Principal Split View: Lista à Esquerda + Mapa Interativo à Direita -->
+<section class="split-workspace" aria-label="Instituições próximas e mapa interativo">
+<!-- Coluna Esquerda: Instituições Próximas -->
+<aside class="institutions-panel">
+<div class="panel-heading">
+<h2>Instituições próximas</h2>
+<span class="count-badge" id="contadorInstituicoes">3 locais</span>
+</div>
+<div class="institutions-list" id="listaInstituicoes">
+<!-- Card 1: Maria Aparecida Silva -->
+<article
+class="institution-card selected"
+tabindex="0"
+data-id="1"
+data-nome="Maria Aparecida Silva"
+data-distancia="1,2 km"
+data-tempo="6 min de carro"
+data-categorias-texto="Roupas | Higiene | Sapatos"
+data-tags="roupas higiene calcados"
+data-endereco="Av. Barão de Mauá, 1420 — Jardim Zaíra, SP"
+data-x="462"
+data-y="328">
+<div class="inst-top">
+<div class="inst-pin" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11z"></path>
+<circle cx="12" cy="10" r="2.5"></circle>
+</svg>
+</div>
+<div class="inst-main">
+<div class="inst-title-row">
+<h3>Maria Aparecida Silva</h3>
+<span class="distance-badge">1,2 km</span>
+</div>
+<p class="inst-categories">Roupas | Higiene | Sapatos</p>
+<p class="inst-address">⌖ Av. Barão de Mauá, 1420 — São Paulo, SP</p>
+</div>
+</div>
+<div class="inst-actions">
+<span class="inst-status">Recebendo doações hoje</span>
+<button type="button" class="btn-route">Ver rota no mapa</button>
+</div>
+</article>
+
+<!-- Card 2: Dona Tereza Lima -->
+<article
+class="institution-card"
+tabindex="0"
+data-id="2"
+data-nome="Dona Tereza Lima"
+data-distancia="2,4 km"
+data-tempo="11 min de carro"
+data-categorias-texto="Roupas | Higiene"
+data-tags="roupas higiene"
+data-endereco="Rua Guapituba, 385 — Parque Guapituba, SP"
+data-x="430"
+data-y="412">
+<div class="inst-top">
+<div class="inst-pin" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11z"></path>
+<circle cx="12" cy="10" r="2.5"></circle>
+</svg>
+</div>
+<div class="inst-main">
+<div class="inst-title-row">
+<h3>Dona Tereza Lima</h3>
+<span class="distance-badge">2,4 km</span>
+</div>
+<p class="inst-categories">Roupas | Higiene</p>
+<p class="inst-address">⌖ Rua Guapituba, 385 — São Paulo, SP</p>
+</div>
+</div>
+<div class="inst-actions">
+<span class="inst-status">Ponto de apoio ativo</span>
+<button type="button" class="btn-route">Ver rota no mapa</button>
+</div>
+</article>
+
+<!-- Card 3: Carlos Eduardo Pereira -->
+<article
+class="institution-card"
+tabindex="0"
+data-id="3"
+data-nome="Carlos Eduardo Pereira"
+data-distancia="3,1 km"
+data-tempo="14 min de carro"
+data-categorias-texto="Calçados | outros"
+data-tags="calcados"
+data-endereco="Estrada da Gruta Santa Luzia, 810 — SP"
+data-x="555"
+data-y="362">
+<div class="inst-top">
+<div class="inst-pin" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11z"></path>
+<circle cx="12" cy="10" r="2.5"></circle>
+</svg>
+</div>
+<div class="inst-main">
+<div class="inst-title-row">
+<h3>Carlos Eduardo Pereira</h3>
+<span class="distance-badge">3,1 km</span>
+</div>
+<p class="inst-categories">Calçados | outros</p>
+<p class="inst-address">⌖ Estrada da Gruta Santa Luzia, 810 — SP</p>
+</div>
+</div>
+<div class="inst-actions">
+<span class="inst-status">Coleta comunitária</span>
+<button type="button" class="btn-route">Ver rota no mapa</button>
+</div>
+</article>
+</div>
+
+<!-- Ornamento botânico delicado no canto inferior direito -->
+<svg class="floral-ornament" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+<path d="M165 170 C130 135, 105 95, 78 38" stroke="#9B6B6F" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M145 150 C118 142, 95 138, 65 144" stroke="#9B6B6F" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M124 122 C136 96, 146 74, 158 52" stroke="#9B6B6F" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M104 92 C82 84, 62 84, 42 92" stroke="#9B6B6F" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M78 34 C74 28, 66 32, 72 40 L78 46 L84 40 C90 32, 82 28, 78 34 Z" fill="#D58A6C"/>
+<path d="M158 48 C154 42, 146 46, 152 54 L158 60 L164 54 C170 46, 162 42, 158 48 Z" fill="#D58A6C"/>
+<path d="M62 142 C58 136, 50 140, 56 148 L62 154 L68 148 C74 140, 66 136, 62 142 Z" fill="#D58A6C"/>
+<path d="M40 90 C36 84, 28 88, 34 96 L40 102 L46 96 C52 88, 44 84, 40 90 Z" fill="#E2A489"/>
+<path d="M114 66 C110 60, 102 64, 108 72 L114 78 L120 72 C126 64, 118 60, 114 66 Z" fill="#E2A489"/>
+</svg>
+</aside>
+
+<!-- Coluna Direita: Mapa Interativo Desktop -->
+<div class="map-panel">
+<div class="map-legend">
+<span class="legend-item"><span class="dot-you"></span> Minha localização</span>
+<span class="legend-item"><span class="dot-inst"></span> Instituições próximas</span>
+</div>
+<div class="map-zoom-controls" aria-label="Controles de zoom do mapa">
+<button type="button" class="zoom-btn" id="zoomIn" aria-label="Aproximar mapa">+</button>
+<button type="button" class="zoom-btn" id="zoomOut" aria-label="Afastar mapa">−</button>
+<button type="button" class="zoom-btn" id="zoomReset" aria-label="Centralizar mapa" title="Centralizar mapa">⌖</button>
+</div>
+<div class="map-viewport">
+<div class="map-canvas-wrapper" id="mapCanvasWrapper">
+<!-- Mapa vetorial estilizado de São Paulo / Região Metropolitana -->
+<svg class="map-svg" viewBox="0 0 900 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa de São Paulo mostrando sua localização e instituições próximas">
+<!-- Base urbana -->
+<rect width="900" height="620" fill="#EFECE6"/>
+<!-- Áreas verdes e parques -->
+<path d="M510 110 C595 95, 685 130, 725 220 C755 290, 735 395, 670 445 C605 495, 535 460, 505 390 C475 320, 460 155, 510 110 Z" fill="#CBE4C4"/>
+<path d="M350 350 C395 335, 455 355, 475 405 C490 445, 450 495, 395 490 C345 485, 320 390, 350 350 Z" fill="#C4E0BC"/>
+<path d="M120 120 C175 110, 225 145, 215 195 C205 245, 145 255, 110 215 C85 185, 90 130, 120 120 Z" fill="#D2E8CC"/>
+<path d="M760 440 C820 430, 880 460, 890 520 L890 610 L720 610 C715 540, 725 460, 760 440 Z" fill="#CBE4C4"/>
+<!-- Represa Billings / Água ao sul -->
+<path d="M210 535 C280 515, 345 505, 415 515 C470 522, 520 500, 575 515 C630 530, 680 555, 735 550 L735 620 L210 620 Z" fill="#A9D2F2"/>
+<!-- Destaque do perímetro municipal -->
+<path d="M345 165 L435 140 L495 215 L565 205 L615 265 L595 375 L515 445 L435 485 L365 440 L345 340 L315 270 Z"
+fill="rgba(242, 220, 194, 0.42)"
+stroke="#D99B93"
+stroke-width="2.5"/>
+<!-- Malha viária secundária -->
+<g stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.85">
+<path d="M40 180 L860 155"/>
+<path d="M60 285 L850 265"/>
+<path d="M90 385 L830 370"/>
+<path d="M240 40 L275 580"/>
+<path d="M385 35 L415 570"/>
+<path d="M530 45 L560 570"/>
+<path d="M680 60 L705 560"/>
+</g>
+<!-- Avenidas principais -->
+<g stroke="#F7D694" stroke-width="6.5" fill="none" stroke-linecap="round">
+<path d="M120 95 Q 340 245, 420 315 T 695 495"/>
+<path d="M190 475 Q 380 390, 480 325 T 790 140"/>
+<path d="M365 110 Q 405 270, 445 435"/>
+</g>
+<!-- Rótulos geográficos -->
+<g fill="#7C837E" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5">
+<text x="355" y="105">CIDADE SÃO MATEUS</text>
+<text x="155" y="330">SANTO ANDRÉ</text>
+<text x="415" y="295" fill="#5C635E">Barão de Mauá</text>
+<text x="360" y="425" fill="#4B6B47" font-size="10">Parque Ecológico Guapituba</text>
+<text x="530" y="315" fill="#4B6B47" font-size="10">Gruta Santa Luzia</text>
+<text x="615" y="455">Ribeirão Pires</text>
+</g>
+<!-- Linha de Rota Azul -->
+<path id="rotaSombra"
+d="M 402 252 Q 422 292, 462 328"
+fill="none"
+stroke="rgba(29, 108, 224, 0.25)"
+stroke-width="10"
+stroke-linecap="round"/>
+<path id="rotaAzul"
+class="route-line-animated"
+d="M 402 252 Q 422 292, 462 328"
+fill="none"
+stroke="#1D6CE0"
+stroke-width="5"
+stroke-linecap="round"/>
+<!-- Pin 1: Maria Aparecida Silva -->
+<g class="map-pin-node" data-pin-id="1" transform="translate(462, 328)">
+<ellipse cx="0" cy="4" rx="10" ry="4" fill="rgba(0,0,0,0.2)"/>
+<path d="M0 -34 C-11 -34, -19 -25, -19 -15 C-19 -4, 0 2, 0 2 C0 2, 19 -4, 19 -15 C19 -25, 11 -34, 0 -34 Z" fill="#2E8B57" stroke="#FFFFFF" stroke-width="2.5"/>
+<circle cx="0" cy="-16" r="6" fill="#FFFFFF"/>
+<rect x="14" y="-34" width="136" height="24" rx="6" fill="#FFFFFF" stroke="#E7DDDB"/>
+<text x="22" y="-18" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#5C1E28">Maria Aparecida • 1,2 km</text>
+</g>
+<!-- Pin 2: Dona Tereza Lima -->
+<g class="map-pin-node" data-pin-id="2" transform="translate(430, 412)">
+<ellipse cx="0" cy="4" rx="10" ry="4" fill="rgba(0,0,0,0.2)"/>
+<path d="M0 -34 C-11 -34, -19 -25, -19 -15 C-19 -4, 0 2, 0 2 C0 2, 19 -4, 19 -15 C19 -25, 11 -34, 0 -34 Z" fill="#2E8B57" stroke="#FFFFFF" stroke-width="2.5"/>
+<circle cx="0" cy="-16" r="6" fill="#FFFFFF"/>
+<rect x="-134" y="-34" width="122" height="24" rx="6" fill="#FFFFFF" stroke="#E7DDDB"/>
+<text x="-126" y="-18" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#5C1E28">Dona Tereza • 2,4 km</text>
+</g>
+<!-- Pin 3: Carlos Eduardo Pereira -->
+<g class="map-pin-node" data-pin-id="3" transform="translate(555, 362)">
+<ellipse cx="0" cy="4" rx="10" ry="4" fill="rgba(0,0,0,0.2)"/>
+<path d="M0 -34 C-11 -34, -19 -25, -19 -15 C-19 -4, 0 2, 0 2 C0 2, 19 -4, 19 -15 C19 -25, 11 -34, 0 -34 Z" fill="#2E8B57" stroke="#FFFFFF" stroke-width="2.5"/>
+<circle cx="0" cy="-16" r="6" fill="#FFFFFF"/>
+<rect x="14" y="-34" width="134" height="24" rx="6" fill="#FFFFFF" stroke="#E7DDDB"/>
+<text x="22" y="-18" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#5C1E28">Carlos Eduardo • 3,1 km</text>
+</g>
+<!-- Pin Vermelho Principal: Minha Localização -->
+<g id="pinMinhaLocalizacao" transform="translate(402, 252)">
+<circle cx="0" cy="0" r="18" fill="rgba(217, 56, 58, 0.2)"/>
+<ellipse cx="0" cy="4" rx="11" ry="4.5" fill="rgba(0,0,0,0.25)"/>
+<path d="M0 -40 C-13 -40, -22 -30, -22 -18 C-22 -5, 0 2, 0 2 C0 2, 22 -5, 22 -18 C22 -30, 13 -40, 0 -40 Z" fill="#D9383A" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="0" cy="-20" r="7" fill="#FFFFFF"/>
+<rect x="-66" y="-68" width="132" height="23" rx="7" fill="#5C1E28"/>
+<text id="labelMinhaLocalizacao" x="0" y="-53" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">São Paulo, SP</text>
+</g>
+</svg>
+</div>
+</div>
+
+<!-- Card Flutuante Inferior de Resumo da Rota -->
+<div class="route-summary-card" aria-live="polite">
+<div class="route-info">
+<div class="route-icon-box" aria-hidden="true">📍</div>
+<div class="route-details">
+<small>Rota selecionada</small>
+<strong id="rotaNome">Maria Aparecida Silva</strong>
+<span id="rotaEndereco">Av. Barão de Mauá, 1420 — Jardim Zaíra, SP</span>
+</div>
+</div>
+<div class="route-cta-group">
+<div class="route-metric">
+<strong id="rotaDistancia">1,2 km</strong>
+<span id="rotaTempo">6 min de carro</span>
+</div>
+<a href="acompanhar_entrega.html" class="btn-confirm-delivery" id="btnConfirmarEntrega">
+Confirmar entrega →
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<!-- Rodapé Padrão UniBem -->
+<footer>
+<div class="footer-brand">
+<strong>Uni<span>Bem</span></strong>
+<p>Juntos, o bem se multiplica.</p>
+</div>
+<nav class="footer-links" aria-label="Links do rodapé">
+<a href="doacoes.php">Doações</a>
+<a href="pix.html">Doar via PIX</a>
+<a href="acompanhar_entrega.html">Acompanhar Entrega</a>
+<a href="fale_conosco.html">Fale Conosco</a>
+<a href="cadastro_parceiro.html">Seja Parceiro</a>
+<a href="sobre.html">Sobre Nós</a>
+</nav>
+<p class="copyright">© 2026 UniBem. Conectando pessoas e boas ações.</p>
+</footer>
+</div>
+
+<!-- Botões Flutuantes de Acessibilidade -->
+<div class="acessibilidade-botoes">
+<button type="button" class="acess-btn" id="btnAcessibilidade" aria-label="Opções de acessibilidade" title="Acessibilidade">♿</button>
+<button type="button" class="acess-btn" id="btnLeitorAudio" aria-label="Ouvir conteúdo da página" title="Leitura em áudio">🔊</button>
+</div>
+
+<div class="painel-acessibilidade" id="painelAcessibilidade" hidden>
+<button type="button" class="fechar-acess" id="fecharAcess" aria-label="Fechar painel">×</button>
+<h3>Acessibilidade</h3>
+<button type="button" id="btnAumentarFonte">A+ Aumentar fonte</button>
+<button type="button" id="btnDiminuirFonte">A- Diminuir fonte</button>
+<button type="button" id="btnAltoContraste">◑ Alto contraste</button>
+<button type="button" id="btnResetAcess">↺ Restaurar padrão</button>
+</div>
+
+<!-- Toast de Feedback -->
+<div class="toast-container" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const cards = Array.from(document.querySelectorAll('.institution-card'));
+const pins = Array.from(document.querySelectorAll('.map-pin-node'));
+const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
+const rotaAzul = document.getElementById('rotaAzul');
+const rotaSombra = document.getElementById('rotaSombra');
+const mapWrapper = document.getElementById('mapCanvasWrapper');
+
+let zoomLevel = 1;
+const origem = { x: 402, y: 252 };
+
+function mostrarToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+function selecionarInstituicao(card) {
+  if (!card) return;
+  cards.forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+
+  const nome = card.dataset.nome;
+  const distancia = card.dataset.distancia;
+  const tempo = card.dataset.tempo;
+  const endereco = card.dataset.endereco;
+  const destX = Number(card.dataset.x);
+  const destY = Number(card.dataset.y);
+
+  // Atualiza resumo inferior
+  document.getElementById('rotaNome').textContent = nome;
+  document.getElementById('rotaEndereco').textContent = endereco;
+  document.getElementById('rotaDistancia').textContent = distancia;
+  document.getElementById('rotaTempo').textContent = tempo;
+
+  // Atualiza curva da rota no SVG
+  const ctrlX = (origem.x + destX) / 2 - 15;
+  const ctrlY = (origem.y + destY) / 2 + 12;
+  const d = `M ${origem.x} ${origem.y} Q ${ctrlX} ${ctrlY}, ${destX} ${destY}`;
+  rotaAzul.setAttribute('d', d);
+  rotaSombra.setAttribute('d', d);
+}
+
+cards.forEach(card => {
+  card.addEventListener('click', () => selecionarInstituicao(card));
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      selecionarInstituicao(card);
+    }
+  });
+});
+
+pins.forEach(pin => {
+  pin.addEventListener('click', () => {
+    const id = pin.dataset.pinId;
+    const cardCorrespondente = cards.find(c => c.dataset.id === id);
+    if (cardCorrespondente) {
+      selecionarInstituicao(cardCorrespondente);
+      cardCorrespondente.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+});
+
+// Filtros por categoria
+filterPills.forEach(pill => {
+  pill.addEventListener('click', () => {
+    filterPills.forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+
+    const filtro = pill.dataset.filter;
+    let visiveis = 0;
+    let primeiroVisivel = null;
+
+    cards.forEach(card => {
+      const tags = card.dataset.tags || '';
+      const mostrar = filtro === 'todas' || tags.includes(filtro);
+      card.style.display = mostrar ? 'block' : 'none';
+
+      const pin = pins.find(p => p.dataset.pinId === card.dataset.id);
+      if (pin) pin.style.display = mostrar ? 'inline' : 'none';
+
+      if (mostrar) {
+        visiveis++;
+        if (!primeiroVisivel) primeiroVisivel = card;
+      }
+    });
+
+    document.getElementById('contadorInstituicoes').textContent =
+      visiveis === 1 ? '1 local' : `${visiveis} locais`;
+
+    if (primeiroVisivel) {
+      selecionarInstituicao(primeiroVisivel);
+    }
+  });
+});
+
+// Atualizar minha localização
+document.getElementById('btnAtualizarLocal').addEventListener('click', () => {
+  const valor = document.getElementById('inputMinhaLocalizacao').value.trim();
+  if (!valor) return;
+  document.getElementById('labelMinhaLocalizacao').textContent = valor.slice(0, 20);
+  mostrarToast(`Localização atualizada para: ${valor}`);
+});
+
+// Zoom do mapa
+function aplicarZoom() {
+  mapWrapper.style.transform = `scale(${zoomLevel})`;
+}
+document.getElementById('zoomIn').addEventListener('click', () => {
+  zoomLevel = Math.min(1.6, +(zoomLevel + 0.15).toFixed(2));
+  aplicarZoom();
+});
+document.getElementById('zoomOut').addEventListener('click', () => {
+  zoomLevel = Math.max(0.85, +(zoomLevel - 0.15).toFixed(2));
+  aplicarZoom();
+});
+document.getElementById('zoomReset').addEventListener('click', () => {
+  zoomLevel = 1;
+  aplicarZoom();
+});
+
+// Acessibilidade
+const painelAcess = document.getElementById('painelAcessibilidade');
+let fontScale = 1;
+
+document.getElementById('btnAcessibilidade').addEventListener('click', () => {
+  painelAcess.hidden = !painelAcess.hidden;
+});
+document.getElementById('fecharAcess').addEventListener('click', () => {
+  painelAcess.hidden = true;
+});
+document.getElementById('btnAumentarFonte').addEventListener('click', () => {
+  fontScale = Math.min(1.25, +(fontScale + 0.05).toFixed(2));
+  document.documentElement.style.setProperty('--font-scale', fontScale);
+});
+document.getElementById('btnDiminuirFonte').addEventListener('click', () => {
+  fontScale = Math.max(0.85, +(fontScale - 0.05).toFixed(2));
+  document.documentElement.style.setProperty('--font-scale', fontScale);
+});
+document.getElementById('btnAltoContraste').addEventListener('click', () => {
+  document.body.classList.toggle('alto-contraste');
+});
+document.getElementById('btnResetAcess').addEventListener('click', () => {
+  fontScale = 1;
+  document.documentElement.style.setProperty('--font-scale', 1);
+  document.body.classList.remove('alto-contraste');
+});
+
+// Leitor de áudio (Web Speech API)
+const btnAudio = document.getElementById('btnLeitorAudio');
+btnAudio.addEventListener('click', () => {
+  if (!('speechSynthesis' in window)) {
+    mostrarToast('Seu navegador não suporta leitura em áudio.');
+    return;
+  }
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    btnAudio.classList.remove('falando');
+    return;
+  }
+  const texto = 'Página de Localização UniBem. Encontre pessoas próximas a você e faça a diferença. Rota selecionada para ' +
+    document.getElementById('rotaNome').textContent + ', distância de ' +
+    document.getElementById('rotaDistancia').textContent + '.';
+  const fala = new SpeechSynthesisUtterance(texto);
+  fala.lang = 'pt-BR';
+  fala.onend = () => btnAudio.classList.remove('falando');
+  btnAudio.classList.add('falando');
+  window.speechSynthesis.speak(fala);
+});
+</script>
+<script src="libras.js"></script>
+</body>
+</html>

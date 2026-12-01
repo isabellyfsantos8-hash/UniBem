@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniBem | Acompanhar Entrega ao Vivo</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <style>
+        .entrega-hero-icon {
+            width: 140px;
+            height: 140px;
+            border-radius: 24px;
+            background: linear-gradient(145deg, #FBE6CE, #F3D1AE);
+            border: 1px solid #EBC298;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--laranja);
+            font-size: 58px;
+            flex-shrink: 0;
+            box-shadow: 0 10px 24px rgba(242, 116, 5, 0.14);
+        }
+
+        .badge-previsao {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #DCFCE7;
+            color: #15803D;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid #BBF7D0;
+            margin-bottom: 18px;
+        }
+
+        .badge-ao-vivo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #FEE2E2;
+            color: #B91C1C;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 99px;
+            letter-spacing: 0.05em;
+        }
+
+        .ponto-pulsante {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #DC2626;
+            animation: pulsar 1.2s infinite;
+        }
+
+        @keyframes pulsar {
+            0% { transform: scale(0.95); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.5; }
+            100% { transform: scale(0.95); opacity: 1; }
+        }
+
+        /* Card do Formulário de Novo Pedido */
+        .pedido-form-card {
+            background: #fff;
+            border: 1px solid var(--linha);
+            border-radius: 24px;
+            padding: 32px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .pedido-form-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--marrom);
+            margin: 6px 0 12px;
+        }
+
+        .form-grid-endereco {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .form-campo {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-campo.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-campo label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--marrom);
+        }
+
+        .form-campo input,
+        .form-campo select {
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--linha);
+            background: var(--fundo);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: var(--texto);
+        }
+
+        .form-campo input:focus,
+        .form-campo select:focus {
+            outline: none;
+            border-color: var(--laranja);
+            background: #fff;
+        }
+
+        .resumo-lateral-pedido {
+            background: var(--bege-claro);
+            border: 1px solid var(--bege);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .resumo-lateral-pedido h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--marrom);
+        }
+
+        .passo-mini {
+            background: #fff;
+            border: 1px solid var(--linha);
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .passo-mini strong {
+            font-size: 16px;
+            color: var(--laranja);
+            font-weight: 800;
+            min-width: 28px;
+        }
+
+        .passo-mini span {
+            font-size: 12px;
+            color: var(--texto);
+            font-weight: 600;
+        }
+
+        /* Painel de Acompanhamento ao Vivo */
+        .entrega-grid-principal {
+            background: #fff;
+            border: 1px solid var(--linha);
+            border-radius: 24px;
+            padding: 32px;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .entrega-grid-principal h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--marrom);
+            margin: 6px 0 14px;
+        }
+
+        /* Mapa ao vivo */
+        .mapa-wrapper {
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid var(--bege);
+            margin-bottom: 20px;
+            position: relative;
+            background: #F2DCC2;
+        }
+
+        #mapa-entrega {
+            width: 100%;
+            height: 320px;
+            display: block;
+            z-index: 1;
+        }
+
+        .barra-telemetria {
+            background: var(--bege-claro);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-top: 1px solid var(--bege);
+            font-size: 12px;
+        }
+
+        .progresso-trilha {
+            width: 100%;
+            height: 8px;
+            background: #E7DDDB;
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .progresso-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--laranja), #15803D);
+            transition: width 0.5s ease;
+        }
+
+        /* Lista de Status */
+        .status-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .status-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #fff;
+            border: 1px solid var(--linha);
+            border-radius: 16px;
+            padding: 15px 18px;
+            transition: all 0.25s;
+        }
+
+        .status-card.atual {
+            border-color: var(--laranja);
+            background: var(--bege-claro);
+            box-shadow: 0 8px 20px rgba(92, 30, 40, 0.06);
+        }
+
+        .status-card.pendente {
+            opacity: 0.65;
+        }
+
+        .status-circulo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .status-circulo.concluido {
+            background: #55C566;
+            color: #fff;
+        }
+
+        .status-circulo.em-rota {
+            background: var(--marrom);
+            color: #fff;
+        }
+
+        .status-circulo.aguardando {
+            background: #D1D5DB;
+            color: #6B7280;
+        }
+
+        .status-texto strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--texto);
+            margin-bottom: 2px;
+        }
+
+        .status-texto span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Coluna Direita: Resumo das Informações */
+        .painel-info-entrega {
+            background: var(--bege-claro);
+            border: 1px solid var(--bege);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .painel-info-entrega h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--marrom);
+            margin-bottom: 4px;
+        }
+
+        .info-item-card {
+            background: #fff;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 1px solid var(--linha);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .info-item-card small {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--laranja);
+            letter-spacing: 0.04em;
+        }
+
+        .info-item-card strong {
+            font-size: 14px;
+            color: var(--texto);
+            font-weight: 700;
+        }
+
+        .marcador-veiculo {
+            background: var(--coral);
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            font-size: 16px;
+        }
+
+        .marcador-pin {
+            background: var(--vinho);
+            color: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .pedido-form-card,
+            .entrega-grid-principal {
+                grid-template-columns: 1fr;
+            }
+            .form-grid-endereco {
+                grid-template-columns: 1fr;
+            }
+            .entrega-hero-icon {
+                width: 100px;
+                height: 100px;
+                font-size: 42px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="menu.css?v=8">
+</head>
+<body>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html">
+                <div class="brand-icon">♡</div>
+                <div>
+                    <strong>Uni<span>Bem</span></strong>
+                    <small>Juntos, o bem se multiplica.</small>
+                </div>
+            </a>
+
+            <nav class="app-nav">
+                <a href="index.html">Início</a>
+                <a href="doacoes.php">Doações</a>
+                <a href="pix.html">Doar via PIX</a>
+                <a href="acompanhar_entrega.html" class="ativo">Acompanhar Entrega</a>
+                <a href="fale_conosco.html">Fale Conosco</a>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="seja_unibem.html">Seja Unibem</a>
+            </nav>
+
+            <!-- Área dinâmica controlada por sessao.php -->
+            <div class="auth-buttons" id="auth-area">
+                <button><a href="login.html">Entrar</a></button>
+                <button class="auth-acento"><a href="cadastro.html">Cadastrar</a></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- BANNER PRINCIPAL -->
+        <section class="sec-space" style="margin-top: 16px;">
+            <div class="sobre-banner">
+                <div>
+                    <span id="hero-subtag" style="color: var(--rosa); font-weight: 700; font-size: 14px;">Acompanhar entrega • Rastreamento UniBem</span>
+                    <h2 id="hero-titulo">Solicite e acompanhe ao vivo!</h2>
+                    <p id="hero-descricao" style="font-weight: 700; font-size: 15px; color: var(--texto); margin-bottom: 10px;">
+                        Informe o endereço de entrega abaixo para solicitar sua doação e acompanhar o trajeto em tempo real.
+                    </p>
+                    <div id="hero-previsao" class="badge-previsao" style="display: none;">
+                        <i class="fa-regular fa-calendar-check"></i> <span id="texto-previsao">Previsão de entrega: Hoje</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="fale_conosco.html" class="btn-laranja">Fale conosco →</a>
+                        <a href="index.html" class="btn-card" style="width: auto; padding: 12px 20px;">Voltar ao início</a>
+                    </div>
+                </div>
+                <div class="entrega-hero-icon">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+            </div>
+
+            <!-- FAIXA DE ETAPAS RÁPIDAS -->
+            <div class="sobre-pilares">
+                <div>
+                    <strong>1. Escolha o Item</strong>
+                    <span>Selecione a doação que você precisa.</span>
+                </div>
+                <div>
+                    <strong>2. Informe o Endereço</strong>
+                    <span>Busca automática pelo CEP de entrega.</span>
+                </div>
+                <div>
+                    <strong>3. Rota ao Vivo</strong>
+                    <span>Veja o deslocamento no mapa em tempo real.</span>
+                </div>
+                <div>
+                    <strong>4. Entrega Segura</strong>
+                    <span>Receba no conforto do seu endereço.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ETAPA 1: FORMULÁRIO DE SOLICITAÇÃO + ENDEREÇO -->
+        <section id="secao-solicitar" class="sec-space">
+            <div class="pedido-form-card">
+                <div>
+                    <span class="category-label">📦 Novo Pedido de Entrega</span>
+                    <h2>Onde devemos entregar?</h2>
+                    <p style="font-size: 13px; color: var(--muted); line-height: 1.6;">
+                        Preencha o item desejado e seu endereço completo para iniciar o envio e liberar o mapa de rastreamento ao vivo.
+                    </p>
+
+                    <form id="form-pedido-entrega" onsubmit="confirmarPedidoEntrega(event)">
+                        <div class="form-grid-endereco">
+                            <div class="form-campo full">
+                                <label for="item-pedido">Item da Doação</label>
+                                <select id="item-pedido" required>
+                                    <option value="Blusa de moletom (Tam. M)">Blusa de moletom (Tam. M)</option>
+                                    <option value="Kit de Higiene Pessoal Completo">Kit de Higiene Pessoal Completo</option>
+                                    <option value="Manta e Cobertor Térmico">Manta e Cobertor Térmico</option>
+                                    <option value="Tênis Esportivo (Tam. 40)">Tênis Esportivo (Tam. 40)</option>
+                                    <option value="Cesta Básica Solidária">Cesta Básica Solidária</option>
+                                </select>
+                            </div>
+
+                            <div class="form-campo">
+                                <label for="nome-recebedor">Seu Nome Completo</label>
+                                <input type="text" id="nome-recebedor" placeholder="Ex: Maria Oliveira" required>
+                            </div>
+
+                            <div class="form-campo">
+                                <label for="cep-entrega">CEP (busca automática)</label>
+                                <input type="text" id="cep-entrega" maxlength="9" placeholder="09370-000" onblur="buscarCepAutomatico(this.value)" required>
+                            </div>
+
+                            <div class="form-campo full">
+                                <label for="rua-entrega">Rua / Avenida e Bairro</label>
+                                <input type="text" id="rua-entrega" placeholder="Ex: Av. Barão de Mauá, Centro" required>
+                            </div>
+
+                            <div class="form-campo">
+                                <label for="numero-entrega">Número e Complemento</label>
+                                <input type="text" id="numero-entrega" placeholder="Ex: 450, Casa 2" required>
+                            </div>
+
+                            <div class="form-campo">
+                                <label for="cidade-entrega">Cidade / UF</label>
+                                <input type="text" id="cidade-entrega" value="Mauá - SP" required>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+                            <button type="submit" id="btn-confirmar-pedido" class="btn-laranja" style="padding: 14px 24px; font-size: 14px;">
+                                <i class="fa-solid fa-location-dot"></i> Confirmar pedido e acompanhar ao vivo
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="resumo-lateral-pedido">
+                    <h3>Como funciona o rastreamento</h3>
+                    <div class="passo-mini">
+                        <strong>01</strong>
+                        <span>Você confirma o item e o endereço de entrega no formulário ao lado.</span>
+                    </div>
+                    <div class="passo-mini">
+                        <strong>02</strong>
+                        <span>Geramos seu código exclusivo <strong>#DOA</strong> e preparamos o pacote.</span>
+                    </div>
+                    <div class="passo-mini">
+                        <strong>03</strong>
+                        <span>Acompanhe o entregador no mapa ao vivo até a chegada na sua porta.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ETAPA 2: RASTREAMENTO AO VIVO -->
+        <section id="secao-rastreamento" class="sec-space" style="display: none;">
+            <div class="entrega-grid-principal">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                        <span class="category-label">🚚 Rastreamento em tempo real</span>
+                        <span id="badge-live" class="badge-ao-vivo"><span class="ponto-pulsante"></span> Ao vivo</span>
+                    </div>
+                    <h2>Status da entrega</h2>
+
+                    <!-- Mapa Interativo ao Vivo -->
+                    <div class="mapa-wrapper">
+                        <div id="mapa-entrega"></div>
+                        <div class="barra-telemetria">
+                            <span id="status-mapa-texto" style="font-weight: 700; color: var(--marrom);">
+                                <i class="fa-solid fa-route"></i> Iniciando separação na Instituição UniBem...
+                            </span>
+                            <span id="tempo-estimado-live" style="font-weight: 700; color: #15803D;">Calculando rota...</span>
+                            <div class="progresso-trilha">
+                                <div id="barra-progresso-entrega" class="progresso-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Etapas Dinâmica -->
+                    <div class="status-lista">
+                        <div id="etapa-1" class="status-card atual">
+                            <div class="status-circulo em-rota">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div class="status-texto">
+                                <strong>Solicitação aprovada</strong>
+                                <span>Sua solicitação foi aprovada com sucesso</span>
+                            </div>
+                        </div>
+
+                        <div id="etapa-2" class="status-card pendente">
+                            <div class="status-circulo aguardando">
+                                <i class="fa-solid fa-box"></i>
+                            </div>
+                            <div class="status-texto">
+                                <strong>Item recebido</strong>
+                                <span>O item foi recebido e está com nossa equipe</span>
+                            </div>
+                        </div>
+
+                        <div id="etapa-3" class="status-card pendente">
+                            <div class="status-circulo aguardando">
+                                <i class="fa-solid fa-boxes-packing"></i>
+                            </div>
+                            <div class="status-texto">
+                                <strong>Em preparação</strong>
+                                <span>Estamos separando e organizando seu item</span>
+                            </div>
+                        </div>
+
+                        <div id="etapa-4" class="status-card pendente">
+                            <div class="status-circulo aguardando">
+                                <i class="fa-solid fa-truck"></i>
+                            </div>
+                            <div class="status-texto">
+                                <strong>Saiu para entrega</strong>
+                                <span>Seu item está a caminho do destino</span>
+                            </div>
+                        </div>
+
+                        <div id="etapa-5" class="status-card pendente">
+                            <div class="status-circulo aguardando">
+                                <i class="fa-solid fa-house-circle-check"></i>
+                            </div>
+                            <div class="status-texto">
+                                <strong>Entregue</strong>
+                                <span>Seu item foi entregue com sucesso</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Lateral de Informações -->
+                <div class="painel-info-entrega">
+                    <h3>Informações da entrega</h3>
+
+                    <div class="info-item-card">
+                        <small>Item</small>
+                        <strong id="info-item-nome">-</strong>
+                    </div>
+
+                    <div class="info-item-card">
+                        <small>Recebedor</small>
+                        <strong id="info-recebedor-nome">-</strong>
+                    </div>
+
+                    <div class="info-item-card">
+                        <small>Destino</small>
+                        <strong id="info-destino-endereco">-</strong>
+                    </div>
+
+                    <div class="info-item-card">
+                        <small>Origem</small>
+                        <strong>Instituição UniBem</strong>
+                    </div>
+
+                    <div class="info-item-card">
+                        <small>Código da solicitação</small>
+                        <strong id="info-codigo-pedido" style="font-family: monospace; color: var(--marrom); font-size: 16px;">#DOA45821</strong>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 6px;">
+                        <a href="fale_conosco.html" class="btn-laranja" style="justify-content: center;">Fale conosco</a>
+                        <button type="button" onclick="novoPedidoEntrega()" class="btn-card" style="padding: 12px; border: none; cursor: pointer;">Fazer novo pedido</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <strong style="color: var(--marrom); font-size: 18px;">Uni<span style="color: var(--laranja);">Bem</span></strong>
+                <p>Juntos, o bem se multiplica.</p>
+            </div>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                <a href="index.html">Início</a>
+                <a href="doacoes.php">Doações</a>
+                <a href="pix.html">Doar via PIX</a>
+                <a href="acompanhar_entrega.html">Acompanhar Entrega</a>
+                <a href="fale_conosco.html">Fale Conosco</a>
+                <a href="cadastro_parceiro.html">Seja Parceiro</a>
+                <a href="sobre.html">Sobre Nós</a>
+            </div>
+            <p>© 2026 UniBem. Conectando pessoas e boas ações.</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script>
+        let mapa = null;
+        let marcadorVeiculo = null;
+        let intervaloRota = null;
+
+        // Verifica sessão e preenche nome se logado
+        fetch('sessao.php')
+            .then(r => r.json())
+            .then(data => {
+                if (data.logado) {
+                    const primeiroNome = (data.nome || 'Usuário').split(' ')[0];
+                    document.getElementById('auth-area').innerHTML = `
+                        <button class="auth-acento"><a href="novo_produto.php">+ Quero Doar</a></button>
+                        <button><a href="painel.php">Painel (${primeiroNome})</a></button>
+                        <button style="background: #75686A;"><a href="logout.php">Sair</a></button>
+                    `;
+                    if (data.nome) document.getElementById('nome-recebedor').value = data.nome;
+                }
+            })
+            .catch(() => {});
+
+        // Busca automática de endereço pelo CEP via ViaCEP
+        async function buscarCepAutomatico(cep) {
+            const limpo = cep.replace(/\D/g, '');
+            if (limpo.length !== 8) return;
+
+            try {
+                const res = await fetch(`https://viacep.com.br/ws/${limpo}/json/`);
+                const dados = await res.json();
+                if (!dados.erro) {
+                    const rua = dados.logradouro ? `${dados.logradouro}, ${dados.bairro}` : dados.bairro;
+                    document.getElementById('rua-entrega').value = rua || '';
+                    document.getElementById('cidade-entrega').value = `${dados.localidade} - ${dados.uf}`;
+                }
+            } catch (e) {}
+        }
+
+        // Geocodifica o endereço digitado pelo cliente
+        async function obterCoordenadasEndereco(rua, numero, cidade) {
+            const consultas = [
+                `${rua} ${numero}, ${cidade}, Brasil`,
+                `${rua}, ${cidade}, Brasil`,
+                `${cidade}, Brasil`
+            ];
+
+            for (const q of consultas) {
+                try {
+                    const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=1`);
+                    const data = await res.json();
+                    if (data && data.features && data.features.length > 0) {
+                        const [lon, lat] = data.features[0].geometry.coordinates;
+                        return [lat, lon];
+                    }
+                } catch (e) {}
+            }
+
+            return [-23.6542, -46.4475];
+        }
+
+        // Busca rota real pelas ruas via OSRM
+        async function obterRotaRuas(origem, destino) {
+            try {
+                const url = `https://router.project-osrm.org/route/v1/driving/${origem[1]},${origem[0]};${destino[1]},${destino[0]}?overview=full&geometries=geojson`;
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data && data.routes && data.routes.length > 0) {
+                    return data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+                }
+            } catch (e) {}
+
+            const pontos = [];
+            for (let i = 0; i <= 40; i++) {
+                const t = i / 40;
+                pontos.push([
+                    origem[0] + (destino[0] - origem[0]) * t,
+                    origem[1] + (destino[1] - origem[1]) * t
+                ]);
+            }
+            return pontos;
+        }
+
+        async function confirmarPedidoEntrega(e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('btn-confirmar-pedido');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Localizando endereço no mapa...';
+
+            const item = document.getElementById('item-pedido').value;
+            const recebedor = document.getElementById('nome-recebedor').value.trim();
+            const cep = document.getElementById('cep-entrega').value.trim();
+            const rua = document.getElementById('rua-entrega').value.trim();
+            const numero = document.getElementById('numero-entrega').value.trim();
+            const cidade = document.getElementById('cidade-entrega').value.trim();
+
+            const enderecoCompleto = `${rua}, ${numero} - ${cidade} (CEP ${cep})`;
+            const codigo = '#DOA' + Math.floor(10000 + Math.random() * 90000);
+            const previsao = new Date().toLocaleDateString('pt-BR');
+
+            const destinoCoords = await obterCoordenadasEndereco(rua, numero, cidade);
+            const origemCoords = [destinoCoords[0] - 0.016, destinoCoords[1] - 0.018];
+
+            const pedido = {
+                item,
+                recebedor,
+                enderecoCompleto,
+                codigo,
+                previsao,
+                origemCoords,
+                destinoCoords
+            };
+
+            localStorage.setItem('unibem_entrega_ativa', JSON.stringify(pedido));
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-location-dot"></i> Confirmar pedido e acompanhar ao vivo';
+
+            iniciarTelaRastreamento(pedido);
+        }
+
+        async function iniciarTelaRastreamento(pedido) {
+            document.getElementById('secao-solicitar').style.display = 'none';
+            document.getElementById('secao-rastreamento').style.display = 'block';
+
+            document.getElementById('hero-subtag').innerText = `Acompanhar entrega • Solicitação ${pedido.codigo}`;
+            document.getElementById('hero-titulo').innerText = 'Sua entrega está a caminho!';
+            document.getElementById('hero-descricao').innerText = 'Acompanhe cada etapa em tempo real até o item chegar no seu endereço.';
+            document.getElementById('hero-previsao').style.display = 'inline-flex';
+            document.getElementById('texto-previsao').innerText = `Previsão de entrega: ${pedido.previsao}`;
+
+            document.getElementById('info-item-nome').innerText = pedido.item;
+            document.getElementById('info-recebedor-nome').innerText = pedido.recebedor;
+            document.getElementById('info-destino-endereco').innerText = pedido.enderecoCompleto;
+            document.getElementById('info-codigo-pedido').innerText = pedido.codigo;
+
+            const origem = pedido.origemCoords || [-23.6677, -46.4613];
+            const destino = pedido.destinoCoords || [-23.6542, -46.4475];
+
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    iniciarMapaAoVivo(origem, destino, pedido.enderecoCompleto);
+                }, 80);
+            });
+        }
+
+        async function iniciarMapaAoVivo(origem, destino, enderecoDestino) {
+            if (intervaloRota) clearInterval(intervaloRota);
+            if (mapa) {
+                mapa.remove();
+                mapa = null;
+            }
+
+            if (typeof L === 'undefined') {
+                document.getElementById('mapa-entrega').innerHTML =
+                    '<div style="padding:30px;text-align:center;color:#5C1E28;font-weight:700;">Verifique sua conexão com a internet para carregar o mapa ao vivo.</div>';
+                return;
+            }
+
+            mapa = L.map('mapa-entrega', {
+                zoomControl: true,
+                scrollWheelZoom: false
+            }).setView(origem, 14);
+
+            // Servidor de mapas Esri ArcGIS (sem erro 403 e sem necessidade de chave)
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+                attribution: 'Tiles &copy; Esri',
+                maxZoom: 19
+            }).addTo(mapa);
+
+            mapa.invalidateSize();
+            setTimeout(() => { if (mapa) mapa.invalidateSize(); }, 300);
+
+            const pontosRota = await obterRotaRuas(origem, destino);
+            const pontoInicial = pontosRota[0];
+            const pontoFinal = pontosRota[pontosRota.length - 1];
+
+            const iconOrigem = L.divIcon({
+                className: '',
+                html: '<div class="marcador-pin"><i class="fa-solid fa-heart"></i></div>',
+                iconSize: [34, 34],
+                iconAnchor: [17, 17]
+            });
+
+            const iconDestino = L.divIcon({
+                className: '',
+                html: '<div class="marcador-pin" style="background:#15803D;"><i class="fa-solid fa-house"></i></div>',
+                iconSize: [34, 34],
+                iconAnchor: [17, 17]
+            });
+
+            const iconVeiculo = L.divIcon({
+                className: '',
+                html: '<div class="marcador-veiculo"><i class="fa-solid fa-truck"></i></div>',
+                iconSize: [40, 40],
+                iconAnchor: [20, 20]
+            });
+
+            L.marker(pontoInicial, { icon: iconOrigem }).addTo(mapa).bindPopup('<b>Origem:</b> Instituição UniBem');
+            L.marker(pontoFinal, { icon: iconDestino }).addTo(mapa).bindPopup(`<b>Destino:</b> ${enderecoDestino}`);
+
+            const rotaLinha = L.polyline(pontosRota, {
+                color: '#F27405',
+                weight: 5,
+                opacity: 0.9
+            }).addTo(mapa);
+
+            mapa.fitBounds(rotaLinha.getBounds(), { padding: [50, 50] });
+
+            marcadorVeiculo = L.marker(pontoInicial, { icon: iconVeiculo }).addTo(mapa).bindPopup('Entregador UniBem ao vivo');
+
+            let progresso = 0;
+            atualizarEtapasVisuais(1);
+
+            intervaloRota = setInterval(() => {
+                progresso += 2;
+                if (progresso > 100) progresso = 100;
+
+                document.getElementById('barra-progresso-entrega').style.width = progresso + '%';
+
+                if (progresso >= 30) {
+                    const fator = (progresso - 30) / 70;
+                    const indice = Math.min(
+                        pontosRota.length - 1,
+                        Math.floor(fator * (pontosRota.length - 1))
+                    );
+                    marcadorVeiculo.setLatLng(pontosRota[indice]);
+                }
+
+                const minRestantes = Math.max(0, Math.ceil((100 - progresso) / 5));
+
+                if (progresso < 12) {
+                    atualizarEtapasVisuais(1);
+                    document.getElementById('status-mapa-texto').innerHTML = '<i class="fa-solid fa-clipboard-check"></i> Solicitação aprovada na central';
+                    document.getElementById('tempo-estimado-live').innerText = `Chegada em ~${minRestantes} min`;
+                } else if (progresso < 22) {
+                    atualizarEtapasVisuais(2);
+                    document.getElementById('status-mapa-texto').innerHTML = '<i class="fa-solid fa-box"></i> Item conferido pela equipe UniBem';
+                    document.getElementById('tempo-estimado-live').innerText = `Chegada em ~${minRestantes} min`;
+                } else if (progresso < 30) {
+                    atualizarEtapasVisuais(3);
+                    document.getElementById('status-mapa-texto').innerHTML = '<i class="fa-solid fa-boxes-packing"></i> Embalando pedido para envio';
+                    document.getElementById('tempo-estimado-live').innerText = `Chegada em ~${minRestantes} min`;
+                } else if (progresso < 100) {
+                    atualizarEtapasVisuais(4);
+                    document.getElementById('status-mapa-texto').innerHTML = '<i class="fa-solid fa-truck-fast"></i> Entregador em deslocamento para seu endereço';
+                    document.getElementById('tempo-estimado-live').innerText = minRestantes > 1 ? `Chega em ~${minRestantes} min` : 'Chegando agora!';
+                } else {
+                    atualizarEtapasVisuais(5);
+                    document.getElementById('hero-titulo').innerText = 'Entrega concluída com sucesso!';
+                    document.getElementById('status-mapa-texto').innerHTML = '<i class="fa-solid fa-circle-check" style="color:#15803D;"></i> Item entregue no endereço cadastrado!';
+                    document.getElementById('tempo-estimado-live').innerText = 'Entregue ✓';
+                    document.getElementById('badge-live').style.background = '#DCFCE7';
+                    document.getElementById('badge-live').style.color = '#15803D';
+                    document.getElementById('badge-live').innerHTML = '✓ Concluído';
+                    clearInterval(intervaloRota);
+                }
+            }, 800);
+        }
+
+        function atualizarEtapasVisuais(etapaAtual) {
+            for (let i = 1; i <= 5; i++) {
+                const card = document.getElementById(`etapa-${i}`);
+                const circulo = card.querySelector('.status-circulo');
+
+                card.classList.remove('atual', 'pendente');
+                circulo.classList.remove('concluido', 'em-rota', 'aguardando');
+
+                if (i < etapaAtual || (etapaAtual === 5 && i === 5)) {
+                    circulo.classList.add('concluido');
+                    circulo.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (i === etapaAtual) {
+                    card.classList.add('atual');
+                    circulo.classList.add('em-rota');
+                } else {
+                    card.classList.add('pendente');
+                    circulo.classList.add('aguardando');
+                }
+            }
+        }
+
+        function novoPedidoEntrega() {
+            if (intervaloRota) clearInterval(intervaloRota);
+            localStorage.removeItem('unibem_entrega_ativa');
+            location.reload();
+        }
+
+        // Restaura pedido ativo se o cliente recarregar a página
+        window.addEventListener('DOMContentLoaded', () => {
+            const salvo = localStorage.getItem('unibem_entrega_ativa');
+            if (salvo) {
+                try {
+                    const pedido = JSON.parse(salvo);
+                    iniciarTelaRastreamento(pedido);
+                } catch (e) {}
+            }
+        });
+    </script>
+    <script src="acessibilidade.js?v=3"></script>
+</body>
+</html>

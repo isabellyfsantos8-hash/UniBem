@@ -1,0 +1,58 @@
+/* ===== Resultado dos processamentos ===== */
+body { font-family: "Inter", Arial, sans-serif; }
+.container-resultado { max-width: 520px; margin: 80px auto; padding: 36px; background: #fff; border: 1px solid #E7DDDB; border-radius: 16px; text-align: center; box-shadow: 0 12px 35px rgba(92,30,40,.08); }
+.container-resultado h1 { color: var(--vinho); margin-bottom: 22px; }
+.mensagem-sucesso, .mensagem-erro { padding: 14px 16px; border-radius: 8px; margin-bottom: 22px; font-size: 15px; }
+.mensagem-sucesso { background: #E8F5E9; color: #1B5E20; border: 1px solid #A5D6A7; }
+.mensagem-erro { background: #FDECEA; color: #8E1B14; border: 1px solid #F5B5B0; }
+.botao-voltar, .btn { display: inline-block; background: var(--vinho); color: #fff; padding: 12px 22px; border: 0; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; transition: .2s; }
+.botao-voltar:hover, .btn:hover { background: var(--vinho-suave); }
+.btn-sec { background: #fff; color: var(--vinho); border: 1px solid #D5C0B5; }
+.btn-sec:hover { background: #F7F1EE; }
+
+/* ===== Botões da home (index.html) ===== */
+.auth-buttons { display: flex; gap: 10px; }
+.auth-buttons button { border: 0; border-radius: 8px; padding: 14px 22px; cursor: pointer; background: var(--vinho); font-size: 15px; font-weight: 700; }
+.auth-buttons button a { color: #fff; font-weight: 700; font-size: 15px; }
+.auth-buttons > a { padding: 14px 22px; border-radius: 8px; background: var(--vinho); color: #fff; font-weight: 700; font-size: 15px; }
+.auth-buttons .auth-acento { background: #F27405; }
+.auth-buttons .auth-acento:hover { background: #A65424; }
+
+/* ===== Páginas internas ===== */
+.topbar-inner { justify-content: space-between; }
+.app-nav { display: flex; gap: 22px; align-items: center; font-size: 14px; font-weight: 600; color: var(--vinho); }
+.app-nav a:hover { color: var(--coral); }
+.flash { width: min(1380px, calc(100% - 64px)); margin: 18px auto 0; }
+.narrow { max-width: 680px; }
+.muted { color: #75686A; font-size: 14px; }
+.form-card { background: #fff; border: 1px solid #E7DDDB; border-radius: 16px; padding: 28px; margin: 36px 0; display: flex; flex-direction: column; gap: 14px; }
+.form-card h1 { color: var(--vinho); }
+.form-card h2 { color: var(--vinho); font-size: 17px; margin-top: 10px; }
+.form-card label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: var(--vinho); }
+.form-card input, .form-card select, .busca input, .busca select { padding: 11px 12px; border: 1px solid #cfcfcf; border-radius: 7px; font-size: 14px; font-weight: 400; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.busca { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+.busca input { flex: 1; min-width: 200px; }
+.donation-card .foto { width: 100%; height: 190px; object-fit: cover; display: block; background: var(--bege); }
+.acoes { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-top: 12px; gap: 8px; }
+.acoes .btn { padding: 8px 14px; }
+.solicitacao-item { scroll-margin-top: 160px; }
+.btn-fav { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #E7DDDB; background: #fff; color: #bbb; font-size: 18px; cursor: pointer; }
+.btn-fav.ativo { color: #E0245E; border-color: #E0245E; }
+.detalhe { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin: 40px 0; }
+.foto-grande { width: 100%; border-radius: 16px; object-fit: cover; max-height: 520px; }
+.detalhe h1 { color: var(--vinho); margin: 12px 0; }
+.detalhe ul { list-style: none; line-height: 2; margin: 14px 0 20px; }
+.painel h1 { color: var(--vinho); margin: 36px 0 10px; }
+.painel h2 { color: var(--vinho); font-size: 19px; margin: 30px 0 12px; }
+.linha { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid #E7DDDB; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; flex-wrap: wrap; }
+.grow { flex: 1; min-width: 180px; }
+.mini { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; }
+.status { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 20px; background: #F7F1EE; color: var(--vinho); }
+.st-aceita, .st-disponivel { background: #E8F5E9; color: #1B5E20; }
+.st-recusada, .st-cancelada { background: #FDECEA; color: #8E1B14; }
+.st-pendente, .st-reservado { background: #FFF0E2; color: #A65424; }
+.contato { margin-top: 6px; font-size: 13px; color: #1B5E20; }
+.perfil-foto { display: flex; align-items: center; gap: 18px; }
+.avatar-lg { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: var(--bege); color: var(--vinho); font-size: 34px; font-weight: 800; }
+@media (max-width: 800px) { .detalhe, .row2 { grid-template-columns: 1fr; } .app-nav { gap: 12px; flex-wrap: wrap; } }

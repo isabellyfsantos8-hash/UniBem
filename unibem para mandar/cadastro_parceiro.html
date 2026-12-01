@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniBem - Cadastro de Parceiro</title>
+<link rel="stylesheet" href="log.css?v=2">
+<link rel="stylesheet" href="menu.css?v=8">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="pagina-cadastro">
+<header class="topbar menu-auth">
+    <div class="topbar-inner">
+        <a class="brand" href="index.html">
+            <div class="brand-icon">♡</div>
+            <div><strong>Uni<span>Bem</span></strong><small>Juntos, o bem se multiplica.</small></div>
+        </a>
+        <div class="auth-buttons">
+            <a href="login.html">Entrar</a>
+        </div>
+    </div>
+</header>
+<main class="login-container">
+<section class="welcome"><div class="welcome-content">
+<h1>Seja parceiro!</h1><p class="subtitle">Cadastre sua instituição na UniBem</p>
+<div class="decorative-circle"></div><div class="welcome-text">
+<h2>Juntos, o bem se multiplica.</h2>
+<p>Conecte sua instituição a quem quer ajudar.</p>
+</div></div></section>
+<section class="login-area"><div class="login-box">
+<h2>Cadastro de parceiro</h2><p class="login-description">Preencha os dados da instituição</p>
+<form action="processa_cadastro_parceiros.php" method="POST">
+    <div class="input-group"><label for="nome_empresa">Nome da empresa/instituição</label><div class="input-wrapper"><input type="text" name="nome_empresa" id="nome_empresa" maxlength="255" required></div></div>
+    <div class="input-group"><label for="nome_responsavel">Nome do responsável</label><div class="input-wrapper"><input type="text" name="nome_responsavel" id="nome_responsavel" maxlength="255" required></div></div>
+    <div class="input-group"><label for="cnpj">CNPJ (somente números)</label><div class="input-wrapper"><input type="text" name="cnpj" id="cnpj" inputmode="numeric" pattern="[0-9]{14}" maxlength="14" required></div></div>
+    <div class="input-group"><label for="email">E-mail</label><div class="input-wrapper"><i class="fa-regular fa-envelope"></i><input type="email" name="email" id="email" maxlength="100" required></div></div>
+    <div class="input-group"><label for="telefone">Telefone</label><div class="input-wrapper"><i class="fa-solid fa-phone"></i><input type="tel" name="telefone" id="telefone" maxlength="20"></div></div>
+    <div class="input-group"><label for="endereco">Endereço</label><div class="input-wrapper"><input type="text" name="endereco" id="endereco" maxlength="255" required></div></div>
+    <div class="input-group"><label for="estado">Estado</label><div class="input-wrapper"><select name="estado" id="estado" required><option value="">Selecione o estado</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div></div>
+    <div class="input-group"><label for="cidade">Cidade</label><div class="input-wrapper"><input type="text" name="cidade" id="cidade" maxlength="100" required></div></div>
+    <div class="input-group"><label for="senha">Senha</label><div class="input-wrapper"><i class="fa-solid fa-lock"></i><input type="password" name="senha" id="senha" minlength="8" placeholder="Mínimo de 8 caracteres" required></div></div>
+    <div class="input-group"><label for="confirmar_senha">Confirmar senha</label><div class="input-wrapper"><i class="fa-solid fa-lock"></i><input type="password" name="confirmar_senha" id="confirmar_senha" minlength="8" required></div></div>
+    <input type="submit" value="Cadastrar parceiro" class="btn-login">
+    <p class="register">Quer doar como pessoa? <a href="cadastro.html">Cadastro de usuário</a></p>
+</form></div></section></main>
+<script src="acessibilidade.js?v=3"></script>
+</body></html>

@@ -1,0 +1,468 @@
+
+*{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: Arial, Helvetica, sans-serif;
+min-height: 100vh;
+background: #f7f5f3;
+color: var(--vinho);
+}
+
+.login-container {
+width: 100%;
+min-height: 100vh;
+display: flex;
+}
+
+.brand {
+display: flex;
+align-items: center;
+gap: 10px;
+min-width: 215px;
+}
+.brand-mark {
+width: 44px;
+height: 44px;
+border-radius: 50%;
+background: linear-gradient(145deg, var(--orange), var(--brown));
+display: grid;
+place-items: center;
+color: white;
+font-size: 25px;
+}
+.brand strong {
+display: block;
+font-size: 25px;
+letter-spacing: -.8px;
+color: var(--brown);
+}
+.brand strong span,
+.footer-brand strong span {
+color: var(--orange);
+}
+.brand small {
+display: block;
+color: var(--muted);
+font-size: 8px;
+margin-top: -2px;
+}
+
+.welcome {
+width: 50%;
+background:
+linear-gradient(
+135deg,
+var(--vinho),
+var(--vinho-suave)
+);
+display: flex;
+justify-content: center;
+align-items: center;
+position: relative;
+overflow: hidden;
+}
+
+.welcome-content {
+width: 70%;
+max-width: 600px;
+color: white;
+position: relative;
+z-index: 2;
+}
+
+
+.logo {
+width: 190px;
+height: auto;
+margin-bottom: 35px;
+filter: brightness(0) invert(1);
+}
+
+
+.welcome h1 {
+font-size: 46px;
+line-height: 1.15;
+margin-bottom: 18px;
+color: #ffffff;
+}
+
+.subtitle {
+font-size: 20px;
+color: var(--bege);
+margin-bottom: 70px;
+}
+
+
+.welcome-text {
+max-width: 480px;
+padding-left: 25px;
+border-left: 4px solid var(--coral-claro);
+}
+
+.welcome-text h2 {
+font-size: 30px;
+margin-bottom: 15px;
+color: var(--coral-claro);
+}
+
+.welcome-text p {
+font-size: 18px;
+line-height: 1.7;
+color: #ffffff;
+opacity: 0.9;
+}
+
+
+.login-area {
+width: 50%;
+display: flex;
+justify-content: center;
+align-items: center;
+background: #ffffff;
+}
+
+.login-box {
+width: 480px;
+max-width: 85%;
+}
+
+
+.login-box h2 {
+text-align: center;
+font-size: 34px;
+color: var(--vinho);
+margin-bottom: 8px;
+}
+
+.login-description {
+text-align: center;
+color: #777;
+font-size: 15px;
+margin-bottom: 40px;
+}
+
+
+.mobile-logo {
+display: none;
+}
+
+
+.input-group {
+margin-bottom: 24px;
+}
+
+.input-group label {
+display: block;
+font-size: 15px;
+font-weight: bold;
+color: var(--vinho);
+margin-bottom: 9px;
+}
+
+.input-wrapper {
+width: 100%;
+height: 55px;
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 0 17px;
+border: 1px solid #cfcfcf;
+border-radius: 7px;
+background: #ffffff;
+transition: 0.3s;
+}
+
+.input-wrapper:focus-within {
+border-color: var(--coral);
+box-shadow: 0 0 0 3px rgba(166, 84, 36, 0.10);
+}
+
+.input-wrapper i {
+color: #777;
+font-size: 16px;
+}
+
+.input-wrapper input {
+width: 100%;
+border: none;
+outline: none;
+font-size: 15px;
+color: #333;
+}
+
+.input-wrapper input::placeholder {
+color: #999;
+}
+
+.password-eye {
+cursor: pointer;
+}
+
+
+.forgot-password {
+text-align: right;
+margin-top: -10px;
+margin-bottom: 30px;
+}
+
+.forgot-password a {
+color: #9B6B6F;
+font-size: 13px;
+text-decoration: none;
+}
+
+.forgot-password a:hover {
+text-decoration: underline;
+}
+
+
+.btn-login {
+width: 100%;
+height: 52px;
+border: none;
+border-radius: 7px;
+background: var(--vinho);
+color: white;
+font-size: 17px;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.btn-login:hover {
+background: var(--vinho-suave);
+transform: translateY(-1px);
+}
+
+
+.divider {
+display: flex;
+align-items: center;
+gap: 15px;
+margin: 30px 0;
+}
+
+.divider span {
+height: 1px;
+flex: 1;
+background: #cfcfcf;
+}
+
+.divider p {
+color: #777;
+font-size: 14px;
+}
+
+
+.google-button {
+width: 100%;
+height: 52px;
+background: #ffffff;
+border: 1px solid #cfcfcf;
+border-radius: 7px;
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 12px;
+font-size: 15px;
+color: #444;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.google-button:hover {
+background: #f8f8f8;
+border-color: #aaa;
+}
+
+.google-icon {
+font-size: 20px;
+font-weight: bold;
+color: #4285F4;
+}
+
+
+.register {
+text-align: center;
+margin-top: 20px;
+color: #777;
+font-size: 13px;
+}
+
+.register a {
+color: var(--coral);
+font-weight: bold;
+text-decoration: none;
+}
+
+.register a:hover {
+text-decoration: underline;
+}
+
+
+@media (max-width: 900px) {
+.welcome {
+display: none;
+}
+.login-area {
+width: 100%;
+}
+.login-box {
+width: 430px;
+}
+.mobile-logo {
+display: block;
+text-align: center;
+margin-bottom: 25px;
+}
+.mobile-logo img {
+width: 150px;
+}
+}
+
+@media (max-width: 500px) {
+.login-box {
+width: 100%;
+max-width: 90%;
+}
+.login-box h2 {
+font-size: 28px;
+}
+}
+
+html, body {
+width: 100%;
+height: 100%;
+overflow: hidden;
+}
+.login-container {
+height: 100vh;
+min-height: 0;
+overflow: hidden;
+}
+.welcome,
+.login-area {
+height: 100vh;
+overflow: hidden;
+}
+
+.login-area {
+align-items: center;
+}
+.login-box {
+width: 460px;
+max-width: 90%;
+height: auto;
+max-height: 100vh;
+overflow: hidden;
+padding: 10px 0;
+}
+
+.login-box h2 {
+font-size: 27px;
+margin-bottom: 4px;
+}
+.login-description {
+font-size: 13px;
+margin-bottom: 15px;
+}
+
+.input-group {
+margin-bottom: 10px;
+}
+.input-group label {
+font-size: 13px;
+margin-bottom: 4px;
+}
+
+.input-wrapper {
+height: 39px;
+padding: 0 12px;
+gap: 8px;
+}
+.input-wrapper input,
+.input-wrapper select {
+font-size: 13px;
+}
+
+.btn-login {
+height: 42px;
+font-size: 15px;
+}
+.btn-login:hover {
+transform: none;
+}
+
+.register {
+font-size: 12px;
+margin-top: 10px;
+}
+.welcome {
+width: 50%;
+background-color: var(--vinho);
+background-image:
+linear-gradient(rgba(96, 38, 56, 0.25), rgba(96, 38, 56, 0.25)),
+url("uploads/fundo-unibem.png");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+display: flex;
+justify-content: center;
+align-items: center;
+position: relative;
+overflow: hidden;
+}
+
+/* Telas de cadastro: formulário maior que a tela, permite rolagem */
+html:has(body.pagina-cadastro),
+body.pagina-cadastro {
+height: auto;
+overflow-x: hidden;
+overflow-y: auto;
+}
+.pagina-cadastro .login-container,
+.pagina-cadastro .welcome,
+.pagina-cadastro .login-area,
+.pagina-cadastro .login-box {
+height: auto;
+max-height: none;
+overflow: visible;
+}
+.pagina-cadastro .login-container {
+min-height: 100vh;
+}
+.pagina-cadastro .login-area {
+padding: 30px 0;
+}
+
+/* Campo de data: texto digitável + botão que abre o calendário */
+.data-wrapper {
+position: relative;
+}
+.input-wrapper input.data-calendario {
+position: absolute;
+right: 0;
+bottom: 0;
+width: 1px;
+height: 1px;
+padding: 0;
+border: 0;
+opacity: 0;
+pointer-events: none;
+}
+.btn-calendario {
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+padding: 4px;
+border: none;
+background: none;
+cursor: pointer;
+}
+.btn-calendario:hover i,
+.btn-calendario:focus-visible i {
+color: var(--vinho);
+}

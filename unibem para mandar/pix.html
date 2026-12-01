@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniBem | Doar via PIX</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="menu.css?v=8">
+</head>
+<body>
+
+       <!-- TOPBAR -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html">
+                <div class="brand-icon">♡</div>
+                <div>
+                    <strong>Uni<span>Bem</span></strong>
+                    <small>Juntos, o bem se multiplica.</small>
+                </div>
+            </a>
+
+            <nav class="app-nav">
+                <a href="index.html" class="ativo">Início</a>
+                <a href="doacoes.php">Doações</a>
+                <a href="pix.html">Doar via PIX</a>
+                <a href="acompanhar_entrega.html">Acompanhar Entrega</a>
+                <a href="fale_conosco.html">Fale Conosco</a>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="seja_unibem.html">Seja Unibem</a>
+            </nav>
+
+
+            <!-- Área dinâmica controlada por sessao.php -->
+            <div class="auth-buttons" id="auth-area">
+                <button><a href="login.html">Entrar</a></button>
+                <button class="auth-acento"><a href="cadastro.html">Cadastrar</a></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="sec-space" style="margin-top: 16px;">
+            <div class="pix-wrapper">
+                <div class="pix-info">
+                    <span class="category-label">⚡ Vaquinha Solidária UniBem</span>
+                    <h2>Contribua via PIX Instantâneo</h2>
+                    <p style="font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 14px;">
+                        Apoie causas emergenciais e ajude a multiplicar a esperança. Escolha um valor abaixo para gerar automaticamente o QR Code e o código PIX Copia e Cola.
+                    </p>
+
+                    <div style="margin-bottom: 14px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px;">
+                            <span style="color: var(--laranja);">Arrecadado: R$ 8.450,00</span>
+                            <span style="color: var(--muted);">Meta: R$ 10.000,00</span>
+                        </div>
+                        <div style="width: 100%; height: 10px; background: var(--bege-claro); border-radius: 99px; overflow: hidden; border: 1px solid var(--bege);">
+                            <div style="width: 84.5%; height: 100%; background: var(--laranja);"></div>
+                        </div>
+                    </div>
+
+                    <label style="font-size: 12px; font-weight: 700; color: var(--marrom);">Selecione ou digite o valor (R$):</label>
+                    <div class="pix-valores">
+                        <button type="button" onclick="selecionarValorPix(10, this)" class="btn-val">R$ 10</button>
+                        <button type="button" onclick="selecionarValorPix(20, this)" class="btn-val ativo">R$ 20</button>
+                        <button type="button" onclick="selecionarValorPix(50, this)" class="btn-val">R$ 50</button>
+                        <button type="button" onclick="selecionarValorPix(100, this)" class="btn-val">R$ 100</button>
+                    </div>
+                    <input type="number" id="valor-pix-custom" min="1" step="any" placeholder="Outro valor a partir de R$ 1,00" oninput="digitarValorPix(this.value)" class="input-pix-custom">
+                </div>
+
+                <div class="pix-box-qr">
+                    <div class="qr-frame">
+                        <img id="img-qrcode-pix" src="" alt="QR Code PIX UniBem">
+                    </div>
+                    <p style="font-size: 11px; font-weight: 700; color: var(--marrom); margin-bottom: 6px;">
+                        ⏱ Expira em: <span id="pix-timer" style="color: var(--laranja); font-family: monospace;">15:00</span> • Valor: <span id="badge-valor-pix" style="color: #15803D;">R$ 20,00</span>
+                    </p>
+
+                    <div class="pix-chave-box">
+                        <div>
+                            <small style="display: block; font-size: 9px; color: var(--muted); font-weight: 700; text-transform: uppercase;">Chave PIX (Celular)</small>
+                            <strong style="font-size: 13px; color: var(--marrom); font-family: monospace;">11977984420</strong>
+                        </div>
+                        <span style="font-size: 11px; font-weight: 700; color: #15803D; background: #DCFCE7; padding: 4px 8px; border-radius: 8px;">📱 Instantâneo</span>
+                    </div>
+
+                    <textarea id="input-pix-payload" readonly rows="2" class="pix-payload"></textarea>
+                    <button type="button" onclick="copiarPixPayload()" id="btn-copiar-pix" class="btn-laranja" style="width: 100%; justify-content: center;">
+                        📋 Copiar Código PIX Copia e Cola
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <strong style="color: var(--marrom); font-size: 18px;">Uni<span style="color: var(--laranja);">Bem</span></strong>
+                <p>Juntos, o bem se multiplica.</p>
+            </div>
+            <div style="display: flex; gap: 16px;">
+                <a href="index.html">Início</a>
+                <a href="doacoes.php">Doações</a>
+                <a href="cadastro_parceiro.html">Seja Parceiro</a>
+                <a href="sobre.html">Sobre Nós</a>
+            </div>
+            <p>© 2026 UniBem. Conectando pessoas e boas ações.</p>
+        </div>
+    </footer>
+
+    <script>
+        fetch('sessao.php')
+            .then(r => r.json())
+            .then(data => {
+                if (data.logado) {
+                    const primeiroNome = (data.nome || 'Usuário').split(' ')[0];
+                    document.getElementById('auth-area').innerHTML = `
+                        <button class="auth-acento"><a href="novo_produto.php">+ Quero Doar</a></button>
+                        <button><a href="painel.php">Painel (${primeiroNome})</a></button>
+                        <button style="background: #75686A;"><a href="logout.php">Sair</a></button>
+                    `;
+                }
+            })
+            .catch(() => {});
+
+        let valorPixAtual = 20;
+        let tempoRestante = 900;
+
+        function gerarPixBRCode(chavePix, nomeRecebedor, cidadeRecebedor, valor) {
+            const formatCampo = (id, valorStr) => id + valorStr.length.toString().padStart(2, '0') + valorStr;
+            const gui = formatCampo('00', 'br.gov.bcb.pix');
+            const key = formatCampo('01', chavePix);
+            const merchantAccount = formatCampo('26', gui + key);
+            const category = formatCampo('52', '0000');
+            const currency = formatCampo('53', '986');
+            const amount = formatCampo('54', valor.toFixed(2));
+            const country = formatCampo('58', 'BR');
+            const name = formatCampo('59', nomeRecebedor.substring(0, 25));
+            const city = formatCampo('60', cidadeRecebedor.substring(0, 15));
+            const txid = formatCampo('05', 'UNIBEM' + Math.floor(Math.random() * 100000));
+            const additionalData = formatCampo('62', txid);
+
+            let payloadSemCRC = `000201${merchantAccount}${category}${currency}${amount}${country}${name}${city}${additionalData}6304`;
+
+            let crc = 0xFFFF;
+            for (let i = 0; i < payloadSemCRC.length; i++) {
+                crc ^= (payloadSemCRC.charCodeAt(i) << 8);
+                for (let j = 0; j < 8; j++) {
+                    crc = ((crc & 0x8000) !== 0) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+                }
+            }
+            return payloadSemCRC + crc.toString(16).toUpperCase().padStart(4, '0');
+        }
+
+        function atualizarQrCodePix() {
+            const valor = Math.max(1, Number(valorPixAtual) || 20);
+            document.getElementById('badge-valor-pix').innerText = `R$ ${valor.toFixed(2).replace('.', ',')}`;
+            const payload = gerarPixBRCode('+5511977984420', 'UNIBEM INSTITUICAO', 'MAUA', valor);
+            document.getElementById('input-pix-payload').value = payload;
+            document.getElementById('img-qrcode-pix').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(payload)}`;
+        }
+
+        function selecionarValorPix(valor, btn) {
+            valorPixAtual = valor;
+            document.getElementById('valor-pix-custom').value = '';
+            document.querySelectorAll('.btn-val').forEach(b => b.classList.remove('ativo'));
+            btn.classList.add('ativo');
+            atualizarQrCodePix();
+        }
+
+        function digitarValorPix(val) {
+            const num = Number(val);
+            if (num >= 1) {
+                valorPixAtual = num;
+                document.querySelectorAll('.btn-val').forEach(b => b.classList.remove('ativo'));
+                atualizarQrCodePix();
+            }
+        }
+
+        function copiarPixPayload() {
+            const input = document.getElementById('input-pix-payload');
+            input.select();
+            navigator.clipboard ? navigator.clipboard.writeText(input.value) : document.execCommand('copy');
+            const btn = document.getElementById('btn-copiar-pix');
+            btn.innerText = '✓ Código PIX Copiado!';
+            btn.style.background = '#15803D';
+            setTimeout(() => {
+                btn.innerText = '📋 Copiar Código PIX Copia e Cola';
+                btn.style.background = '';
+            }, 2500);
+        }
+
+        atualizarQrCodePix();
+        setInterval(() => {
+            if (tempoRestante <= 0) { tempoRestante = 900; atualizarQrCodePix(); }
+            tempoRestante--;
+            const min = Math.floor(tempoRestante / 60).toString().padStart(2, '0');
+            const sec = (tempoRestante % 60).toString().padStart(2, '0');
+            document.getElementById('pix-timer').innerText = `${min}:${sec}`;
+        }, 1000);
+    </script>
+
+<script src="acessibilidade.js?v=3"></script>
+</body>
+</html>

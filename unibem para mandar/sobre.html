@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniBem | Sobre Nós e Nosso Propósito</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="style.css?v=3">
+
+    
+    <style>
+        .sobre-missao-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 24px;
+        }
+        .missao-card {
+            background: #fff;
+            border: 1px solid var(--linha);
+            border-radius: 20px;
+            padding: 26px 22px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .missao-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(92, 30, 40, 0.06);
+            border-color: var(--laranja);
+        }
+        .missao-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--bege-claro);
+            color: var(--laranja);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 14px;
+            border: 1px solid var(--bege);
+        }
+        .missao-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--marrom);
+            margin-bottom: 8px;
+        }
+        .missao-card p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+        .historia-box {
+            background: #fff;
+            border: 1px solid var(--linha);
+            border-radius: 24px;
+            padding: 32px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 32px;
+            align-items: center;
+        }
+        .historia-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--marrom);
+            margin: 6px 0 14px;
+        }
+        .historia-box p {
+            font-size: 14px;
+            color: var(--texto);
+            line-height: 1.75;
+            margin-bottom: 14px;
+        }
+        .destaque-numeros {
+            background: var(--bege-claro);
+            border: 1px solid var(--bege);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .numero-item {
+            background: #fff;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 1px solid var(--linha);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .numero-item strong {
+            font-size: 20px;
+            color: var(--laranja);
+            font-weight: 800;
+            min-width: 54px;
+        }
+        .numero-item span {
+            font-size: 12px;
+            color: var(--texto);
+            font-weight: 600;
+        }
+        @media (max-width: 900px) {
+            .sobre-missao-grid, .historia-box {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="menu.css?v=8">
+</head>
+<body>
+
+
+   <!-- TOPBAR -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html">
+                <div class="brand-icon">♡</div>
+                <div>
+                    <strong>Uni<span>Bem</span></strong>
+                    <small>Juntos, o bem se multiplica.</small>
+                </div>
+            </a>
+
+            <nav class="app-nav">
+                <a href="index.html" class="ativo">Início</a>
+                <a href="doacoes.php">Doações</a>
+                <a href="pix.html">Doar via PIX</a>
+                <a href="acompanhar_entrega.html">Acompanhar Entrega</a>
+                <a href="fale_conosco.html">Fale Conosco</a>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="seja_unibem.html">Seja Unibem</a>
+            </nav>
+
+        
+
+            <!-- Área dinâmica controlada por sessao.php -->
+            <div class="auth-buttons" id="auth-area">
+                <button><a href="login.html">Entrar</a></button>
+                <button class="auth-acento"><a href="cadastro.html">Cadastrar</a></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- BANNER PRINCIPAL -->
+        <section class="sec-space" style="margin-top: 16px;">
+            <div class="sobre-banner">
+                <div>
+                    <span style="color: var(--rosa); font-weight: 700; font-size: 14px;">Sobre nós • Juntos,</span>
+                    <h2>o bem se multiplica.</h2>
+                    <p style="font-weight: 700; font-size: 15px; color: var(--texto); margin-bottom: 10px;">
+                        Uma ponte direta entre quem quer ajudar e quem realmente precisa.
+                    </p>
+                    <p style="font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 580px; margin-bottom: 20px;">
+                        O UniBem nasceu para facilitar a solidariedade no dia a dia. Acreditamos que roupas paradas no guarda-roupa, calçados em bom estado, itens de higiene ou contribuições financeiras rápidas podem transformar a realidade de famílias inteiras quando chegam ao destino certo.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="doacoes.php" class="btn-laranja">Explorar Doações →</a>
+                        <a href="pix.html" class="btn-card" style="width: auto; padding: 12px 20px;">Apoiar via PIX</a>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80" alt="Comunidade UniBem" class="sobre-img">
+            </div>
+
+            <!-- 4 PILARES DO UNIBEM -->
+            <div class="sobre-pilares">
+                <div>
+                    <strong>Conectamos pessoas a causas</strong>
+                    <span>Aproximamos quem quer ajudar de quem mais precisa na comunidade.</span>
+                </div>
+                <div>
+                    <strong>Doações que transformam</strong>
+                    <span>Cada item cadastrado ou valor doado gera impacto real e imediato.</span>
+                </div>
+                <div>
+                    <strong>Transparência e confiança</strong>
+                    <span>Acompanhamento claro das solicitações entre doador e recebedor.</span>
+                </div>
+                <div>
+                    <strong>Juntos somos mais fortes</strong>
+                    <span>Pessoas e instituições parceiras unidas em uma mesma rede.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- O INTUITO DO APLICATIVO -->
+        <section class="sec-space">
+            <div class="historia-box">
+                <div>
+                    <span class="category-label">💡 Por que criamos o UniBem?</span>
+                    <h2>O intuito do nosso aplicativo</h2>
+                    <p>
+                        Muitas vezes, quem deseja fazer uma doação não sabe onde entregar ou quem está precisando naquele momento. Ao mesmo tempo, famílias e projetos sociais enfrentam dificuldades para encontrar itens básicos como agasalhos, calçados e produtos de higiene.
+                    </p>
+                    <p>
+                        O <strong>UniBem</strong> resolve essa distância oferecendo uma plataforma simples, acessível e humana: você cadastra o item que deseja doar, recebe solicitações de quem precisa, aprova o pedido com segurança e combina a entrega diretamente — além de poder apoiar campanhas emergenciais via <strong>PIX instantâneo</strong>.
+                    </p>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px;">
+                        <a href="cadastro.html" class="btn-laranja">Criar minha conta gratuita</a>
+                        <a href="cadastro_parceiro.html" class="btn-card" style="width: auto; padding: 12px 18px;">Cadastrar Instituição Parceira</a>
+                    </div>
+                </div>
+
+                <div class="destaque-numeros">
+                    <div class="numero-item">
+                        <strong>100%</strong>
+                        <span>Focado em solidariedade local e reaproveitamento consciente de itens.</span>
+                    </div>
+                    <div class="numero-item">
+                        <strong>Direto</strong>
+                        <span>Contato liberado entre doador e solicitante apenas após aprovação no painel.</span>
+                    </div>
+                    <div class="numero-item">
+                        <strong>Ágil</strong>
+                        <span>Apoio financeiro imediato via QR Code PIX para campanhas urgentes.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MISSÃO, VISÃO E VALORES -->
+        <section class="sec-space">
+            <div class="sec-header">
+                <h2>O que nos move</h2>
+            </div>
+            <div class="sobre-missao-grid">
+                <div class="missao-card">
+                    <div class="missao-icon">🎯</div>
+                    <h3>Nossa Missão</h3>
+                    <p>
+                        Democratizar o ato de doar, tornando o encontro entre doadores, beneficiários e instituições parceiras rápido, digno e sem burocracia.
+                    </p>
+                </div>
+                <div class="missao-card">
+                    <div class="missao-icon">🌱</div>
+                    <h3>Nossa Visão</h3>
+                    <p>
+                        Construir uma rede colaborativa onde nenhum item útil seja desperdiçado e nenhuma família fique sem apoio básico quando precisar.
+                    </p>
+                </div>
+                <div class="missao-card">
+                    <div class="missao-icon">🤝</div>
+                    <h3>Nossos Valores</h3>
+                    <p>
+                        Empatia, respeito ao próximo, transparência nas entregas, segurança para os usuários e fortalecimento da comunidade local.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <strong style="color: var(--marrom); font-size: 18px;">Uni<span style="color: var(--laranja);">Bem</span></strong>
+                <p>Juntos, o bem se multiplica.</p>
+            </div>
+            <div style="display: flex; gap: 16px;">
+                <a href="index.html">Início</a>
+                <a href="doacoes.php">Doações</a>
+                <a href="pix.html">Doar via PIX</a>
+                <a href="cadastro_parceiro.html">Seja Parceiro</a>
+                <a href="sobre.html">Sobre Nós</a>
+            </div>
+            <p>© 2026 UniBem. Conectando pessoas e boas ações.</p>
+        </div>
+    </footer>
+
+    <script>
+        fetch('sessao.php')
+            .then(r => r.json())
+            .then(data => {
+                if (data.logado) {
+                    const primeiroNome = (data.nome || 'Usuário').split(' ')[0];
+                    document.getElementById('auth-area').innerHTML = `
+                        <button class="auth-acento"><a href="novo_produto.php">+ Quero Doar</a></button>
+                        <button><a href="painel.php">Painel (${primeiroNome})</a></button>
+                        <button style="background: #75686A;"><a href="logout.php">Sair</a></button>
+                    `;
+                }
+            })
+            .catch(() => {});
+    </script>
+<script src="acessibilidade.js?v=3"></script>
+</body>
+</html>

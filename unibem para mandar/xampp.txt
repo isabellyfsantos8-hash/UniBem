@@ -1,0 +1,50 @@
+UniBem - PHP e MySQL no XAMPP
+
+1. Copie a pasta unibem para a pasta htdocs do XAMPP.
+2. Inicie Apache e MySQL no painel do XAMPP.
+3. Use o banco unibem0_db que ja existe. NAO importe novamente
+   unibem0_db.sql em um banco com dados: esse arquivo cria tabelas.
+4. Acesse http://localhost/unibem/index.html, nao abra por file://.
+   Os formularios enviam os dados para PHP no mesmo servidor.
+
+A conexao compartilhada em conexao.php usa, por padrao:
+host localhost, porta 3306, usuario root, senha vazia, banco unibem0_db.
+Esses sao os padroes locais do XAMPP, nao credenciais de producao.
+
+Se o MySQL tem senha, porta ou usuario diferentes, configure variaveis
+no Apache do XAMPP (Config > Apache (httpd.conf)) usando SetEnv:
+
+SetEnv DB_HOST "localhost"
+SetEnv DB_PORT "3306"
+SetEnv DB_USER "root"
+SetEnv DB_NAME "unibem0_db"
+
+Para uma senha nao vazia, acrescente SetEnv DB_PASSWORD com a senha real
+entre aspas SOMENTE nessa configuracao local do Apache. Nao salve senhas
+no codigo do site nem compartilhe esse arquivo de configuracao.
+Reinicie o Apache depois de alterar as variaveis.
+
+O PHP deve ter mysqli habilitado e mysqlnd (incluidos no XAMPP).
+
+Fluxos ja ligados ao mesmo banco:
+- cadastro.html -> processa_cadastro_clientes.php: grava em usuarios
+  com password_hash, sem armazenar a senha em texto puro.
+- login.html -> processa_login.php: consulta usuarios, verifica a senha
+  com password_verify, cria a sessao e redireciona para doacoes.php.
+- doacoes.php: consulta produtos e favoritos; busca por nome/descricao
+  e filtra por categoria. Falhas de consulta nao aparecem como lista vazia.
+
+Confira se o banco existente possui as tabelas usuarios, produtos e
+favoritos, e se produtos possui status_produto. Caso falte estrutura,
+faca backup e ajuste somente o que falta, sem recriar o banco.
+
+Teste no computador do XAMPP:
+1. Cadastre uma conta de teste com e-mail ainda nao utilizado.
+2. Entre com a mesma conta e confirme o redirecionamento para doacoes.php.
+3. Confira os itens existentes e teste busca e categoria.
+4. Tente uma senha incorreta e um cadastro com e-mail repetido:
+   ambos devem mostrar erro, sem criar uma nova conta ou sessao.
+
+Mensagens tecnicas de conexao/consulta ficam no log de erros do PHP/Apache.
+Nao use o servidor PHP embutido nem outros servidores sem configurar
+as mesmas variaveis de ambiente quando as credenciais forem diferentes.

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniBem - Login</title>
+
+    <link rel="stylesheet" href="log.css?v=2">
+    <link rel="stylesheet" href="menu.css?v=8">
+
+    <!-- Ícones -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="topbar menu-auth">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html">
+                <div class="brand-icon">♡</div>
+                <div><strong>Uni<span>Bem</span></strong><small>Juntos, o bem se multiplica.</small></div>
+            </a>
+            <div class="auth-buttons">
+                <a href="cadastro.html">Cadastrar</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="login-container">
+
+        <!-- LADO ESQUERDO -->
+        <section class="welcome">
+
+            <div class="welcome-content">
+
+                <div class="footer-brand">
+                     <strong>Uni<span>Bem</span></strong>
+                    <p>Juntos, o bem se multiplica.</p>
+                </div>
+
+                <h1>Bem-vindo de volta!</h1>
+
+                <p class="subtitle">
+                    Faça o login para acessar sua conta
+                </p>
+
+                <div class="decorative-circle"></div>
+
+                <div class="welcome-text">
+                    <h2>Juntos, o bem se multiplica.</h2>
+
+                    <p>
+                        Conecte-se à UniBem e faça parte de uma comunidade
+                        que acredita que pequenas atitudes podem transformar
+                        vidas.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LADO DIREITO -->
+        <section class="login-area">
+
+            <div class="login-box">
+
+                <div class="mobile-logo">
+                    <img src="img/logo.png" alt="UniBem">
+                </div>
+
+                <h2>Entrar</h2>
+
+                <p class="login-description">
+                    Acesse sua conta
+                </p>
+
+
+                <form action="processa_login.php" method="POST">
+
+                <!-- E-MAIL -->
+                <div class="input-group">
+
+                    <label for="email">
+                        E-mail
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-regular fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Digite seu e-mail"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- SENHA -->
+                <div class="input-group">
+
+                    <label for="senha">
+                        Senha
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            placeholder="Digite sua senha"
+                            required
+                        >
+
+                        <i class="fa-regular fa-eye password-eye" id="olhoSenha" onclick="mostrarSenha('senha','olhoSenha')"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="forgot-password">
+
+                    <a href="#">
+                        Esqueci minha senha
+                    </a>
+
+                </div>
+
+
+                <!-- BOTÃO -->
+                <button type="submit" class="btn-login">
+                    Entrar
+                </button>
+
+                </form>
+
+
+                <!-- OU -->
+                <div class="divider">
+
+                    <span></span>
+
+                    <p>ou</p>
+
+                    <span></span>
+
+                </div>
+
+
+                <!-- GOOGLE -->
+                <button type="button" class="google-button">
+
+                    <span class="google-icon">G</span>
+
+                    <span>
+                        Entrar com Google
+                    </span>
+
+                </button>
+
+
+                <!-- CADASTRO -->
+                <p class="register">
+
+                    Ainda não tem uma conta?
+
+                    <a href="cadastro.html">
+                        Cadastre-se
+                    </a>
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<script>
+function mostrarSenha(idSenha,idOlho){const senha=document.getElementById(idSenha),olho=document.getElementById(idOlho);if(senha.type==="password"){senha.type="text";olho.classList.replace("fa-eye","fa-eye-slash");}else{senha.type="password";olho.classList.replace("fa-eye-slash","fa-eye");}}
+</script>
+<script src="acessibilidade.js?v=3"></script>
+</body>
+</html>
